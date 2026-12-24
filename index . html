@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TECH WATCH - TECH COMPAGNIES</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle,#102c50,#020713 75%);
+  color: #eafaff;
+  font-family: Arial,sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.watch {
+  width: 340px;
+  max-width: 100%;
+  min-height: 540px;
+  padding: 22px;
+  border: 3px solid #168cff;
+  border-radius: 48px;
+  background: linear-gradient(145deg,#101e35,#030a16);
+  box-shadow: 0 0 30px #008cff,inset 0 0 25px #07518a;
+  text-align: center;
+}
+
+.brand {
+  color: #42dfff;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: 27px;
+  color: #65eaff;
+}
+
+.clock {
+  font-size: 43px;
+  font-weight: bold;
+  margin-top: 30px;
+}
+
+.date { color: #8bbbd9; margin: 10px; }
+
+.orb {
+  margin: 25px auto;
+  width: 115px;
+  height: 115px;
+  border: 2px solid #39dcff;
+  border-radius: 50%;
+  box-shadow: 0 0 25px #00aaff,inset 0 0 25px #00aaff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin: 6px 0;
+  border: 1px solid #20bfff;
+  border-radius: 14px;
+  background: #092748;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#screen {
+  min-height: 80px;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 15px;
+  background: #06172b;
+  color: #77eaff;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+#question {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #168cff;
+  background: #06172b;
+  color: white;
+  margin-top: 8px;
+}
+
+small { color: #6a9dbb; }
+</style>
+</head>
+
+<body>
+<div class="watch">
+
+<div class="brand">TECH COMPAGNIES</div>
+<h1>TECH WATCH</h1>
+
+<div class="clock" id="clock">00:00:00</div>
+<div class="date" id="date"></div>
+
+<div class="orb">✦</div>
+
+<button onclick="home()">⌚ ACCUEIL</button>
+<button onclick="apps()">▦ APPLICATIONS</button>
+<button onclick="assistant()">🤖 TECH AI</button>
+<button onclick="battery()">🔋 BATTERIE</button>
+
+<div id="screen">
+Bienvenue sur TECH WATCH V3 !
+</div>
+
+<div id="chat"></div>
+
+<br>
+<small>TECH WATCH V3 • 2026</small>
+
+</div>
+
+<script>
+
+const ZEN_API_URL = "https://script.google.com/macros/s/AKfycbydfLmd0aGmr3qyMwXoLUq0NEwdtVmmnvD9ztLer19uxXFSPULqdimuWH1EOf5ORQ7VMA/exec";
+
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("fr-FR");
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("fr-FR", {
+      weekday:"long",
+      day:"numeric",
+      month:"long",
+      year:"numeric"
+    });
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+function home() {
+  document.getElementById("screen").textContent =
+    "⌚ Bienvenue ! TECH WATCH est opérationnelle.";
+  document.getElementById("chat").innerHTML = "";
+}
+
+function apps() {
+  document.getElementById("screen").innerHTML =
+    "▦ APPLICATIONS<br><br>🕒 Horloge<br>🤖 TECH AI<br>🔋 Batterie<br>⚙️ Paramètres";
+  document.getElementById("chat").innerHTML = "";
+}
+
+function assistant() {
+  document.getElementById("screen").textContent =
+    "🤖 ZEN AI : Ton assistant intelligent.";
+
+  document.getElementById("chat").innerHTML = `
+    <input id="question" placeholder="Écris une question...">
+    <button id="sendButton" onclick="askAI()">ENVOYER</button>
+  `;
+
+  document.getElementById("question").addEventListener("keydown", e => {
+    if (e.key === "Enter") askAI();
+  });
+}
+
+async function parlerAvecZEN(message) {
+  const response = await fetch(ZEN_API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify({message})
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || data.error || !data.reply) {
+    throw new Error(data.error || "Réponse invalide du serveur.");
+  }
+
+  return data.reply;
+}
+
+async function askAI() {
+  const input = document.getElementById("question");
+  const button = document.getElementById("sendButton");
+  const screen = document.getElementById("screen");
+
+  const question = input.value.trim();
+  if (!question) return;
+
+  button.disabled = true;
+  screen.textContent = "🤖 ZEN réfléchit...";
+
+  try {
+    const reply = await parlerAvecZEN(question);
+    screen.textContent = "🤖 ZEN : " + reply;
+    input.value = "";
+  } catch(error) {
+    screen.textContent = "⚠️ Connexion impossible : " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function battery() {
+  document.getElementById("screen").innerHTML =
+    "🔋 BATTERIE<br><br>Niveau de démonstration : 100%<br>État : Excellent";
+  document.getElementById("chat").innerHTML = "";
+}
+
+</script>
+</body>
+</html>
