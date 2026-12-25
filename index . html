@@ -1,12 +1,162 @@
-\<!DOCTYPE html>
 
-\<html lang="fr"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1.0"> \<title>TECH WATCH\</title> \<style> \*{box-sizing\:border-box} body{ margin:0; font-family\:Arial,sans-serif; background\:radial-gradient(circle,#123b68,#020713 80%); color\:white; min-height:100vh; display\:flex; justify-content\:center; align-items\:center; } .watch{ width:340px; min-height:600px; padding:25px; border:5px solid #263e59; border-radius:45px; background:#071321; box-shadow:0 0 35px #008cff; text-align\:center; } h1{color:#28aaff;font-size:27px} .clock{font-size:40px;font-weight\:bold;margin:25px 0} .date{color:#9bb8d5} .status{color:#00e5a0;margin:20px} .chat{ background:#10243b; padding:15px; border-radius:18px; margin-top:25px; } input{ width:100%; padding:13px; border-radius:12px; border\:none; outline\:none; margin:10px 0; } button{ width:100%; padding:13px; border:0; border-radius:12px; background:#078cff; color\:white; font-weight\:bold; cursor\:pointer; } #answer{ margin-top:15px; text-align\:left; font-size:14px; line-height:1.5; white-space\:pre-wrap; } .footer{color:#6686a8;font-size:11px;margin-top:25px} \</style> \</head> \<body> \<div class="watch"> \<h1>⌚ TECH WATCH\</h1> \<div class="clock" id="clock">00:00:00\</div> \<div class="date" id="date">\</div> \<div class="status">● SYSTÈME ACTIF\</div>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TECH WATCH</title>
 
-\<div class="chat"> \<h3>🤖 ASSISTANT IA\</h3> \<input id="question" placeholder="Pose ta question..."> \<button onclick="askAI()">ENVOYER\</button> \<div id="answer">Bonjour ! Je suis ton assistant TECH WATCH.\</div> \</div>
+<style>
+* { box-sizing: border-box; }
 
-\<div class="footer">TECH WATCH • TECH COMPANIES\</div> \</div>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle, #123b68, #020713 80%);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-\<script> function updateClock(){ const now=new Date(); document.getElementById("clock").textContent= now\.toLocaleTimeString("fr-FR"); document.getElementById("date").textContent= now\.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}); } setInterval(updateClock,1000); updateClock();  async function askAI(){ const question=document.getElementById("question").value.trim(); const answer=document.getElementById("answer");  if(!question)return;  answer.textContent="TECH WATCH réfléchit...";  try{ const response=await fetch("/api/ask",{ method:"POST", headers:{"Content-Type":"application/json"}, body\:JSON.stringify({question}) });  const data=await response.json();  if(!response.ok)throw new Error(data.error||"Erreur serveur");  answer.textContent=data.answer||"Aucune réponse reçue."; }catch(error){ answer.textContent="Connexion impossible : "+error.message; } } \</script>
+.watch {
+  width: 340px;
+  min-height: 600px;
+  padding: 25px;
+  border: 5px solid #263e59;
+  border-radius: 45px;
+  background: #071321;
+  box-shadow: 0 0 35px #008cff;
+  text-align: center;
+}
 
-\</body>
-\</html>
+h1 { color: #28aaff; font-size: 27px; }
+
+.clock {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+.date { color: #9bb8d5; }
+
+.status { color: #00e5a0; margin: 20px; }
+
+.chat {
+  background: #10243b;
+  padding: 15px;
+  border-radius: 18px;
+  margin-top: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  margin: 10px 0;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  background: #078cff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#answer {
+  margin-top: 15px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.footer {
+  color: #6686a8;
+  font-size: 11px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+<div class="watch">
+
+<h1>⌚ TECH WATCH</h1>
+
+<div class="clock" id="clock">00:00:00</div>
+<div class="date" id="date"></div>
+<div class="status">● SYSTÈME ACTIF</div>
+
+<div class="chat">
+<h3>🤖 ASSISTANT IA</h3>
+
+<input id="question" placeholder="Pose ta question...">
+
+<button onclick="askAI()">ENVOYER</button>
+
+<div id="answer">
+Bonjour ! Je suis ton assistant TECH WATCH.
+</div>
+</div>
+
+<div class="footer">TECH WATCH • TECH COMPANIES</div>
+
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("fr-FR");
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("fr-FR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+async function askAI() {
+  const question = document.getElementById("question").value.trim();
+  const answer = document.getElementById("answer");
+
+  if (!question) return;
+
+  answer.textContent = "TECH WATCH réfléchit...";
+
+  try {
+    const response = await fetch("/api/ask", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Erreur serveur");
+    }
+
+    answer.textContent = data.answer || "Aucune réponse reçue.";
+
+  } catch (error) {
+    answer.textContent = "Connexion impossible : " + error.message;
+  }
+}
+</script>
+
+</body>
+</html>
