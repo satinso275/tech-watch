@@ -6,7 +6,6 @@ const app = express();
 
 app.use(cors());
 app.use(express.json({ limit: "100kb" }));
-
 app.use(express.static(__dirname));
 
 app.get("/", (req, res) => {
@@ -18,6 +17,10 @@ app.post("/api/ask", async (req, res) => {
     const question = req.body.question;
     const history = Array.isArray(req.body.history)
       ? req.body.history.slice(-12)
+      : [];
+
+    const memory = Array.isArray(req.body.memory)
+      ? req.body.memory.slice(0, 30)
       : [];
 
     const key = process.env.GEMINI_API_KEY;
@@ -54,6 +57,11 @@ app.post("/api/ask", async (req, res) => {
       parts: [{ text: question }]
     });
 
+    const savedMemory = memory
+      .filter(item => typeof item === "string")
+      .map(item => item.slice(0, 500))
+      .join("\n");
+
     const response = await fetch(
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + key,
       {
@@ -64,7 +72,12 @@ app.post("/api/ask", async (req, res) => {
         body: JSON.stringify({
           systemInstruction: {
             parts: [{
-              text: "Tu es ZEN, l'assistant intelligent de TECH WATCH. Tu réponds en français, clairement et utilement. Tu tiens compte de l'historique de la conversation."
+              text:
+                "Tu es ZEN, l'assistant intelligent de TECH WATCH. " +
+                "Tu réponds en français, clairement et utilement. " +
+                "Tu tiens compte de l'historique et des souvenirs importants. " +
+                "Voici les souvenirs enregistrés :\n" +
+                (savedMemory || "Aucun souvenir enregistré.")
             }]
           },
           contents
