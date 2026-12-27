@@ -5,7 +5,7 @@ const path = require("path");
 const app = express();
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "100kb" }));
 
 app.use(express.static(__dirname));
 
@@ -16,6 +16,10 @@ app.get("/", (req, res) => {
 app.post("/api/ask", async (req, res) => {
   try {
     const question = req.body.question;
+    const history = Array.isArray(req.body.history)
+      ? req.body.history.slice(-12)
+      : [];
+
     const key = process.env.GEMINI_API_KEY;
 
     if (!key) {
@@ -23,6 +27,32 @@ app.post("/api/ask", async (req, res) => {
         error: "Clé Gemini manquante"
       });
     }
+
+    if (!question || typeof question !== "string") {
+      return res.status(400).json({
+        error: "Question invalide"
+      });
+    }
+
+    const contents = [];
+
+    for (const message of history) {
+      if (
+        message &&
+        ["user", "model"].includes(message.role) &&
+        typeof message.text === "string"
+      ) {
+        contents.push({
+          role: message.role,
+          parts: [{ text: message.text.slice(0, 3000) }]
+        });
+      }
+    }
+
+    contents.push({
+      role: "user",
+      parts: [{ text: question }]
+    });
 
     const response = await fetch(
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + key,
@@ -32,9 +62,12 @@ app.post("/api/ask", async (req, res) => {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          contents: [{
-            parts: [{ text: question }]
-          }]
+          systemInstruction: {
+            parts: [{
+              text: "Tu es ZEN, l'assistant intelligent de TECH WATCH. Tu réponds en français, clairement et utilement. Tu tiens compte de l'historique de la conversation."
+            }]
+          },
+          contents
         })
       }
     );
@@ -47,9 +80,14 @@ app.post("/api/ask", async (req, res) => {
       });
     }
 
-    res.json({
-      answer: data.candidates[0].content.parts[0].text
-    });
+    const answer =
+      data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+    if (!answer) {
+      throw new Error("Gemini n'a pas envoyé de réponse.");
+    }
+
+    res.json({ answer });
 
   } catch (error) {
     res.status(500).json({
