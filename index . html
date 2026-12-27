@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -70,6 +69,11 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 #answer {
   margin-top: 15px;
   text-align: left;
@@ -96,14 +100,14 @@ button {
 <div class="status">● SYSTÈME ACTIF</div>
 
 <div class="chat">
-<h3>🤖 ASSISTANT IA</h3>
+<h3>🤖 ASSISTANT IA ZEN</h3>
 
 <input id="question" placeholder="Pose ta question...">
 
-<button onclick="askAI()">ENVOYER</button>
+<button id="sendButton" onclick="askAI()">ENVOYER</button>
 
 <div id="answer">
-Bonjour ! Je suis ton assistant TECH WATCH.
+Bonjour ! Je suis ZEN, ton assistant TECH WATCH.
 </div>
 </div>
 
@@ -132,17 +136,27 @@ updateClock();
 async function askAI() {
   const question = document.getElementById("question").value.trim();
   const answer = document.getElementById("answer");
+  const button = document.getElementById("sendButton");
 
-  if (!question) return;
+  if (!question) {
+    answer.textContent = "Écris une question avant d'envoyer.";
+    return;
+  }
 
-  answer.textContent = "TECH WATCH réfléchit...";
+  button.disabled = true;
+  answer.textContent = "ZEN réfléchit...";
 
   try {
-    const response = await fetch("/api/ask", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({question})
-    });
+    const response = await fetch(
+      "https://tech-watch-api.onrender.com/api/ask",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ question })
+      }
+    );
 
     const data = await response.json();
 
@@ -153,9 +167,19 @@ async function askAI() {
     answer.textContent = data.answer || "Aucune réponse reçue.";
 
   } catch (error) {
-    answer.textContent = "Connexion impossible : " + error.message;
+    answer.textContent =
+      "Connexion impossible : " + error.message;
+
+  } finally {
+    button.disabled = false;
   }
 }
+
+document.getElementById("question").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    askAI();
+  }
+});
 </script>
 
 </body>
