@@ -6,9 +6,7 @@
 <title>TECH WATCH</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -33,10 +31,7 @@ body {
   text-align: center;
 }
 
-h1 {
-  color: #28aaff;
-  font-size: 27px;
-}
+h1 { color: #28aaff; font-size: 27px; }
 
 .clock {
   font-size: 40px;
@@ -44,14 +39,8 @@ h1 {
   margin: 25px 0;
 }
 
-.date {
-  color: #9bb8d5;
-}
-
-.status {
-  color: #00e5a0;
-  margin: 20px;
-}
+.date { color: #9bb8d5; }
+.status { color: #00e5a0; margin: 20px; }
 
 .chat {
   background: #10243b;
@@ -96,11 +85,8 @@ button:disabled {
   overflow-y: auto;
 }
 
-#clearMemory {
-  background: #263e59;
-  font-size: 11px;
-  margin-top: 12px;
-}
+#clearHistory { background: #263e59; }
+#clearMemory { background: #69428c; }
 
 .footer {
   color: #6686a8;
@@ -132,8 +118,12 @@ Bonjour ! Je suis ZEN, ton assistant TECH WATCH.
 
 <button id="sendButton" onclick="askAI()">ENVOYER</button>
 
+<button id="clearHistory" onclick="clearHistory()">
+EFFACER LES CONVERSATIONS
+</button>
+
 <button id="clearMemory" onclick="clearMemory()">
-EFFACER LA MÉMOIRE
+EFFACER LES SOUVENIRS
 </button>
 
 </div>
@@ -161,22 +151,25 @@ setInterval(updateClock, 1000);
 updateClock();
 
 let history = [];
+let memory = [];
 
 try {
-  history = JSON.parse(
-    localStorage.getItem("zen_history") || "[]"
-  );
+  history = JSON.parse(localStorage.getItem("zen_history") || "[]");
+  memory = JSON.parse(localStorage.getItem("zen_memory") || "[]");
 
   if (!Array.isArray(history)) history = [];
+  if (!Array.isArray(memory)) memory = [];
 } catch {
   history = [];
+  memory = [];
 }
 
 function saveMemory() {
-  localStorage.setItem(
-    "zen_history",
-    JSON.stringify(history)
-  );
+  localStorage.setItem("zen_memory", JSON.stringify(memory));
+}
+
+function saveHistory() {
+  localStorage.setItem("zen_history", JSON.stringify(history));
 }
 
 function displayHistory() {
@@ -205,16 +198,27 @@ async function askAI() {
 
   const question = input.value.trim();
 
-  if (!question) {
-    answer.textContent = "Écris une question avant d'envoyer.";
-    return;
-  }
+  if (!question) return;
 
   button.disabled = true;
   button.textContent = "ENVOI...";
   answer.textContent = "ZEN réfléchit...";
 
   const previousHistory = history.slice(-12);
+
+  const memoryCommand = question.match(
+    /^(retiens que|souviens-toi que|mémorise que)\s+(.+)$/i
+  );
+
+  if (memoryCommand) {
+    const souvenir = memoryCommand[2].trim();
+
+    if (souvenir && !memory.includes(souvenir)) {
+      memory.push(souvenir);
+      memory = memory.slice(-30);
+      saveMemory();
+    }
+  }
 
   try {
     const response = await fetch(
@@ -226,7 +230,8 @@ async function askAI() {
         },
         body: JSON.stringify({
           question: question,
-          history: previousHistory
+          history: previousHistory,
+          memory: memory
         })
       }
     );
@@ -241,47 +246,42 @@ async function askAI() {
       throw new Error("ZEN n'a pas envoyé de réponse.");
     }
 
-    history.push({
-      role: "user",
-      text: question
-    });
-
-    history.push({
-      role: "model",
-      text: data.answer
-    });
+    history.push({ role: "user", text: question });
+    history.push({ role: "model", text: data.answer });
 
     history = history.slice(-30);
-
-    saveMemory();
+    saveHistory();
     displayHistory();
 
     input.value = "";
 
   } catch (error) {
-    answer.textContent =
-      "Connexion impossible : " + error.message;
+    answer.textContent = "Connexion impossible : " + error.message;
   } finally {
     button.disabled = false;
     button.textContent = "ENVOYER";
   }
 }
 
-function clearMemory() {
-  if (!confirm("Effacer toute la mémoire de ZEN ?")) {
-    return;
-  }
+function clearHistory() {
+  if (!confirm("Effacer les conversations de ZEN ?")) return;
 
   history = [];
   localStorage.removeItem("zen_history");
   displayHistory();
 }
 
+function clearMemory() {
+  if (!confirm("Effacer tous les souvenirs de ZEN ?")) return;
+
+  memory = [];
+  localStorage.removeItem("zen_memory");
+  alert("Les souvenirs ont été effacés.");
+}
+
 document.getElementById("question")
 .addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    askAI();
-  }
+  if (event.key === "Enter") askAI();
 });
 </script>
 
