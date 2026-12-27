@@ -12,9 +12,12 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
+// DISCUSSION AVEC GEMINI
+
 app.post("/api/ask", async (req, res) => {
   try {
     const question = req.body.question;
+
     const history = Array.isArray(req.body.history)
       ? req.body.history.slice(-12)
       : [];
@@ -101,6 +104,78 @@ app.post("/api/ask", async (req, res) => {
     }
 
     res.json({ answer });
+
+  } catch (error) {
+    res.status(500).json({
+      error: error.message
+    });
+  }
+});
+
+// GENERATION D'IMAGES AVEC CLOUDFLARE
+
+app.post("/api/image", async (req, res) => {
+  try {
+    const prompt = req.body.prompt;
+
+    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+
+    if (!accountId || !apiToken) {
+      return res.status(503).json({
+        error: "Le générateur d'images n'est pas encore configuré."
+      });
+    }
+
+    if (
+      typeof prompt !== "string" ||
+      !prompt.trim() ||
+      prompt.length > 2048
+    ) {
+      return res.status(400).json({
+        error: "Description invalide. Maximum 2048 caractères."
+      });
+    }
+
+    const response = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-1-schnell`,
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiToken}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          prompt: prompt.trim(),
+          steps: 4
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || data.success === false) {
+      const message =
+        data.errors?.[0]?.message ||
+        "Le service de génération d'images a rencontré une erreur.";
+
+      return res.status(502).json({
+        error: message
+      });
+    }
+
+    const imageData = data.result?.image || data.image;
+
+    if (!imageData) {
+      throw new Error("Aucune image n'a été reçue.");
+    }
+
+    const image =
+      imageData.startsWith("data:")
+        ? imageData
+        : `data:image/jpeg;base64,${imageData}`;
+
+    res.json({ image });
 
   } catch (error) {
     res.status(500).json({
