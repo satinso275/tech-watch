@@ -1,57 +1,160 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TECH WATCH</title>
 
-\<html lang="fr"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1.0"> \<title>TECH WATCH\</title>
+<style>
+* {
+  box-sizing: border-box;
+}
 
-\<style> \* { box-sizing: border-box; }  body {   margin: 0;   font-family: Arial, sans-serif;   background: radial-gradient(circle, #123b68, #020713 80%);   color: white;   min-height: 100vh;   display: flex;   justify-content: center;   align-items: center;   padding: 15px; }  .watch {   width: 340px;   min-height: 600px;   padding: 25px;   border: 5px solid #263e59;   border-radius: 45px;   background: #071321;   box-shadow: 0 0 35px #008cff;   text-align: center; }  h1 { color: #28aaff; font-size: 27px; }  .clock {   font-size: 40px;   font-weight: bold;   margin: 25px 0; }  .date { color: #9bb8d5; }  .status { color: #00e5a0; margin: 20px; }  .chat {   background: #10243b;   padding: 15px;   border-radius: 18px;   margin-top: 25px; }  input {   width: 100%;   padding: 13px;   border-radius: 12px;   border: none;   outline: none;   margin: 10px 0; }  button {   width: 100%;   padding: 13px;   border: 0;   border-radius: 12px;   background: #078cff;   color: white;   font-weight: bold;   cursor: pointer;   margin-top: 5px; }  button\:disabled {   opacity: 0.6; }  #answer {   margin-top: 15px;   text-align: left;   font-size: 14px;   line-height: 1.5;   white-space: pre-wrap;   max-height: 280px;   overflow-y: auto; }  #clearMemory {   background: #263e59;   font-size: 11px;   margin-top: 12px; }  .footer {   color: #6686a8;   font-size: 11px;   margin-top: 25px; } \</style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle, #123b68, #020713 80%);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
 
-\</head>
+.watch {
+  width: 340px;
+  min-height: 600px;
+  padding: 25px;
+  border: 5px solid #263e59;
+  border-radius: 45px;
+  background: #071321;
+  box-shadow: 0 0 35px #008cff;
+  text-align: center;
+}
 
-\<body>
+h1 {
+  color: #28aaff;
+  font-size: 27px;
+}
 
-\<div class="watch">
+.clock {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 25px 0;
+}
 
-\<h1>⌚ TECH WATCH\</h1>
+.date {
+  color: #9bb8d5;
+}
 
-\<div class="clock" id="clock">00:00:00\</div>
-\<div class="date" id="date">\</div>
-\<div class="status">● SYSTÈME ACTIF\</div>
+.status {
+  color: #00e5a0;
+  margin: 20px;
+}
 
-\<div class="chat">
+.chat {
+  background: #10243b;
+  padding: 15px;
+  border-radius: 18px;
+  margin-top: 25px;
+}
 
-\<h3>🤖 ASSISTANT IA ZEN\</h3>
+input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  margin: 10px 0;
+}
 
-\<div id="answer">
+button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  background: #078cff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#answer {
+  margin-top: 15px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+#clearMemory {
+  background: #263e59;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.footer {
+  color: #6686a8;
+  font-size: 11px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="watch">
+
+<h1>⌚ TECH WATCH</h1>
+
+<div class="clock" id="clock">00:00:00</div>
+<div class="date" id="date"></div>
+<div class="status">● SYSTÈME ACTIF</div>
+
+<div class="chat">
+
+<h3>🤖 ASSISTANT IA ZEN</h3>
+
+<div id="answer">
 Bonjour ! Je suis ZEN, ton assistant TECH WATCH.
-\</div>
+</div>
 
-\<input id="question" placeholder="Pose ta question...">
+<input id="question" placeholder="Pose ta question..." autocomplete="off">
 
-\<button id="sendButton" onclick="askAI()">ENVOYER\</button>
+<button id="sendButton" onclick="askAI()">ENVOYER</button>
 
-\<button id="clearMemory" onclick="clearMemory()">
+<button id="clearMemory" onclick="clearMemory()">
 EFFACER LA MÉMOIRE
-\</button>
+</button>
 
-\</div>
+</div>
 
-\<div class="footer">TECH WATCH • TECH COMPANIES\</div>
+<div class="footer">TECH WATCH • TECH COMPANIES</div>
 
-\</div>
+</div>
 
-\<script>
-
+<script>
 function updateClock() {
-&#x20; const now = new Date();
+  const now = new Date();
 
-&#x20; document.getElementById("clock").textContent =
-&#x20;   now\.toLocaleTimeString("fr-FR");
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("fr-FR");
 
-&#x20; document.getElementById("date").textContent =
-&#x20;   now\.toLocaleDateString("fr-FR", {
-&#x20;     weekday: "long",
-&#x20;     day: "numeric",
-&#x20;     month: "long"
-&#x20;   });
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("fr-FR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
 }
 
 setInterval(updateClock, 1000);
@@ -60,118 +163,127 @@ updateClock();
 let history = [];
 
 try {
-&#x20; history = JSON.parse(
-&#x20;   localStorage.getItem("zen_history") || "[]"
-&#x20; );
+  history = JSON.parse(
+    localStorage.getItem("zen_history") || "[]"
+  );
+
+  if (!Array.isArray(history)) history = [];
 } catch {
-&#x20; history = [];
+  history = [];
 }
 
 function saveMemory() {
-&#x20; localStorage.setItem(
-&#x20;   "zen_history",
-&#x20;   JSON.stringify(history)
-&#x20; );
+  localStorage.setItem(
+    "zen_history",
+    JSON.stringify(history)
+  );
 }
 
 function displayHistory() {
-&#x20; const answer = document.getElementById("answer");
+  const answer = document.getElementById("answer");
 
-&#x20; if (history.length === 0) {
-&#x20;   answer.textContent =
-&#x20;     "Bonjour ! Je suis ZEN, ton assistant TECH WATCH.";
-&#x20;   return;
-&#x20; }
+  if (history.length === 0) {
+    answer.textContent =
+      "Bonjour ! Je suis ZEN, ton assistant TECH WATCH.";
+    return;
+  }
 
-&#x20; answer.textContent = history.map(message => {
-&#x20;   return (message.role === "user" ? "TOI : " : "ZEN : ")
-&#x20;     \+ message.text;
-&#x20; }).join("\n\n");
+  answer.textContent = history.map(message => {
+    return (message.role === "user" ? "TOI : " : "ZEN : ")
+      + message.text;
+  }).join("\n\n");
 
-&#x20; answer.scrollTop = answer.scrollHeight;
+  answer.scrollTop = answer.scrollHeight;
 }
 
 displayHistory();
 
 async function askAI() {
-&#x20; const input = document.getElementById("question");
-&#x20; const button = document.getElementById("sendButton");
-&#x20; const question = input.value.trim();
-&#x20; const answer = document.getElementById("answer");
+  const input = document.getElementById("question");
+  const button = document.getElementById("sendButton");
+  const answer = document.getElementById("answer");
 
-&#x20; if (!question) return;
+  const question = input.value.trim();
 
-&#x20; button.disabled = true;
+  if (!question) {
+    answer.textContent = "Écris une question avant d'envoyer.";
+    return;
+  }
 
-&#x20; const previousHistory = history.slice(-12);
+  button.disabled = true;
+  button.textContent = "ENVOI...";
+  answer.textContent = "ZEN réfléchit...";
 
-&#x20; answer.textContent = "ZEN réfléchit...";
+  const previousHistory = history.slice(-12);
 
-&#x20; try {
-&#x20;   const response = await fetch(
-&#x20;     "[https://tech-watch-api.onrender.com/api/ask](https://tech-watch-api.onrender.com/api/ask)",
-&#x20;     {
-&#x20;       method: "POST",
-&#x20;       headers: {
-&#x20;         "Content-Type": "application/json"
-&#x20;       },
-&#x20;       body: JSON.stringify({
-&#x20;         question: question,
-&#x20;         history: previousHistory
-&#x20;       })
-&#x20;     }
-&#x20;   );
+  try {
+    const response = await fetch(
+      "https://tech-watch-api.onrender.com/api/ask",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          question: question,
+          history: previousHistory
+        })
+      }
+    );
 
-&#x20;   const data = await response.json();
+    const data = await response.json();
 
-&#x20;   if (!response.ok) {
-&#x20;     throw new Error(data.error || "Erreur serveur");
-&#x20;   }
+    if (!response.ok) {
+      throw new Error(data.error || "Erreur du serveur");
+    }
 
-&#x20;   history.push({
-&#x20;     role: "user",
-&#x20;     text: question
-&#x20;   });
+    if (!data.answer) {
+      throw new Error("ZEN n'a pas envoyé de réponse.");
+    }
 
-&#x20;   history.push({
-&#x20;     role: "model",
-&#x20;     text: data.answer
-&#x20;   });
+    history.push({
+      role: "user",
+      text: question
+    });
 
-&#x20;   history = history.slice(-30);
+    history.push({
+      role: "model",
+      text: data.answer
+    });
 
-&#x20;   saveMemory();
-&#x20;   displayHistory();
+    history = history.slice(-30);
 
-&#x20;   input.value = "";
+    saveMemory();
+    displayHistory();
 
-&#x20; } catch (error) {
-&#x20;   answer.textContent =
-&#x20;     "Connexion impossible : " + error.message;
+    input.value = "";
 
-&#x20; } finally {
-&#x20;   button.disabled = false;
-&#x20; }
+  } catch (error) {
+    answer.textContent =
+      "Connexion impossible : " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "ENVOYER";
+  }
 }
 
 function clearMemory() {
-&#x20; if (!confirm("Effacer toute la mémoire de ZEN ?")) {
-&#x20;   return;
-&#x20; }
+  if (!confirm("Effacer toute la mémoire de ZEN ?")) {
+    return;
+  }
 
-&#x20; history = [];
-&#x20; localStorage.removeItem("zen_history");
-&#x20; displayHistory();
+  history = [];
+  localStorage.removeItem("zen_history");
+  displayHistory();
 }
 
 document.getElementById("question")
 .addEventListener("keydown", function(event) {
-&#x20; if (event.key === "Enter") {
-&#x20;   askAI();
-&#x20; }
+  if (event.key === "Enter") {
+    askAI();
+  }
 });
+</script>
 
-\</script>
-
-\</body>
-\</html>
+</body>
+</html>
