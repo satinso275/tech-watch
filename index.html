@@ -4,185 +4,344 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TECH WATCH - ZEN V6</title>
+<title>TECH WATCH - ZEN V7</title>
 
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  padding: 20px;
   font-family: Arial, sans-serif;
-  background: radial-gradient(circle at top, #17365b, #06101e 75%);
+  background: #0b1420;
   color: white;
+}
+
+.app {
   display: flex;
-  justify-content: center;
+  min-height: 100vh;
 }
 
-.watch {
-  width: 100%;
-  max-width: 430px;
-  text-align: center;
-  padding: 20px;
+/* MENU */
+
+.sidebar {
+  width: 270px;
+  background: #111d2b;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid #26384c;
+  flex-shrink: 0;
 }
 
-h1 {
-  color: #42b5ff;
-  font-size: 27px;
-}
-
-.clock {
-  font-size: 48px;
+.logo {
+  color: #49b7ff;
+  font-size: 23px;
   font-weight: bold;
-  margin-top: 25px;
+  margin-bottom: 15px;
 }
 
-.date {
-  color: #9bb8d5;
-  margin: 8px;
-}
-
-.status {
-  color: #42e6a4;
-  font-size: 12px;
-  margin: 15px;
-}
-
-.chat, #imageSection {
-  background: #10243a;
-  padding: 20px;
-  border-radius: 20px;
-  margin-top: 20px;
-  border: 1px solid #244768;
-}
-
-h3 { color: #55baff; }
-
-#answer {
-  margin-top: 15px;
+.menu-btn {
+  background: #20334a;
   text-align: left;
-  font-size: 14px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-y: auto;
-  max-height: 300px;
-  overflow-wrap: anywhere;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  border-radius: 12px;
-  border: none;
-  outline: none;
-  margin: 12px 0;
-  font-size: 14px;
 }
 
 button {
-  width: 100%;
-  padding: 13px;
-  border: 0;
-  border-radius: 12px;
-  background: #078cff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
   color: white;
+  background: #087fe5;
   font-weight: bold;
   cursor: pointer;
-  margin-top: 7px;
+}
+
+button:hover {
+  filter: brightness(1.15);
 }
 
 button:disabled {
-  opacity: 0.6;
+  opacity: .5;
   cursor: wait;
 }
 
-#clearHistory { background: #263e59; }
-#clearMemory { background: #69428c; }
-#imageButton { background: #8b4dff; }
+.section-title {
+  color: #829bb5;
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 15px;
+}
 
-#imageStatus {
+.project-item,
+.chat-item {
+  padding: 11px;
+  border-radius: 9px;
+  cursor: pointer;
   font-size: 13px;
-  color: #9bb8d5;
+  overflow-wrap: anywhere;
+}
+
+.project-item:hover,
+.chat-item:hover {
+  background: #263a51;
+}
+
+.active {
+  background: #263f5b;
+  border: 1px solid #368bc7;
+}
+
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+  max-height: 40vh;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  color: #7f9ab4;
+  font-size: 12px;
+}
+
+/* CONTENU */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  padding: 17px 22px;
+  border-bottom: 1px solid #26384c;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.clock {
+  color: #55baff;
+  font-size: 14px;
+}
+
+.content {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 25px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome {
+  text-align: center;
+  margin: auto;
+}
+
+.welcome h1 {
+  color: #55baff;
+  font-size: 35px;
+}
+
+.welcome p {
+  color: #9bb1c8;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 25px;
+}
+
+.message {
+  padding: 15px;
+  border-radius: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.user {
+  background: #1c3650;
+  align-self: flex-end;
+  max-width: 85%;
+}
+
+.zen {
+  background: #142638;
+  align-self: flex-start;
+  max-width: 95%;
+  width: 100%;
+}
+
+.message img {
+  display: block;
+  max-width: 100%;
+  border-radius: 12px;
   margin-top: 12px;
 }
 
-#generatedImage {
-  display: none;
+.input-area {
+  position: sticky;
+  bottom: 0;
+  background: #0b1420;
+  padding: 15px 0;
+  border-top: 1px solid #26384c;
+}
+
+.input-area input {
   width: 100%;
-  margin-top: 15px;
-  border-radius: 14px;
+  padding: 15px;
+  border: 1px solid #344b63;
+  background: #142638;
+  color: white;
+  border-radius: 12px;
+  outline: none;
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.image-btn {
+  background: #874cff;
+}
+
+.status {
+  color: #9bb8d5;
+  font-size: 12px;
+  margin-top: 10px;
 }
 
 .footer {
-  color: #6686a8;
+  text-align: center;
+  color: #627c96;
   font-size: 11px;
-  margin-top: 25px;
+  padding: 15px;
+}
+
+@media(max-width:650px) {
+  .sidebar {
+    width: 145px;
+    padding: 10px;
+  }
+
+  .logo { font-size: 16px; }
+  .content { padding: 12px; }
+  .topbar { padding: 13px; }
+  .topbar h2 { font-size: 15px; }
+  .clock { font-size: 11px; }
+  .actions { flex-direction: column; }
+  .welcome h1 { font-size: 26px; }
+}
+
+@media(max-width:380px) {
+  .sidebar { width: 115px; }
+  .sidebar button { font-size: 11px; padding: 9px 5px; }
+  .project-item, .chat-item { font-size: 11px; padding: 8px 5px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="watch">
+<div class="app">
 
-<h1>⌚ TECH WATCH</h1>
+<aside class="sidebar">
 
-<div class="clock" id="clock">00:00:00</div>
-<div class="date" id="date"></div>
-<div class="status">● SYSTÈME ACTIF</div>
+<div class="logo">⌚ TECH WATCH</div>
 
-<div class="chat">
+<button class="menu-btn" onclick="newChat()">
+＋ Nouvelle discussion
+</button>
 
-<h3>🤖 ASSISTANT IA ZEN</h3>
+<button class="menu-btn" onclick="createProject()">
+📁 Nouveau projet
+</button>
 
-<div id="answer">
-Bonjour ! Je suis ZEN, ton assistant intelligent.
-Comment puis-je t'aider ?
+<div class="section-title">MES PROJETS</div>
+<div id="projectList"></div>
+
+<div class="section-title">MES DISCUSSIONS</div>
+<div class="chat-list" id="chatList"></div>
+
+<div class="sidebar-bottom">
+🤖 ZEN V7<br>
+● Assistant actif
 </div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<h2 id="chatTitle">Nouvelle discussion</h2>
+<div>
+<div class="clock" id="clock">00:00:00</div>
+<div id="date" class="clock"></div>
+</div>
+</header>
+
+<div class="content">
+
+<div id="welcome" class="welcome">
+<h1>Bonjour !</h1>
+<h2>Je suis ZEN 🤖</h2>
+<p>Que veux-tu faire aujourd'hui ?</p>
+</div>
+
+<div id="messages" class="messages"></div>
+
+<div class="input-area">
 
 <input id="question"
-placeholder="Pose ta question à ZEN..."
+placeholder="Écris un message à ZEN..."
 autocomplete="off">
 
+<div class="actions">
 <button id="sendButton" onclick="askAI()">
-ENVOYER
+Envoyer
 </button>
 
-<button id="clearHistory" onclick="clearHistory()">
-EFFACER LES CONVERSATIONS
+<button class="image-btn" id="imageButton"
+onclick="generateImage()">
+🎨 Créer une image
 </button>
-
-<button id="clearMemory" onclick="clearMemory()">
-EFFACER LES SOUVENIRS
-</button>
-
 </div>
 
-<div id="imageSection">
-
-<h3>🎨 CRÉATION D'IMAGES IA</h3>
-
-<input id="imagePrompt"
-placeholder="Décris l'image que tu veux créer..."
-autocomplete="off">
-
-<button id="imageButton" onclick="generateImage()">
-🎨 CRÉER UNE IMAGE
-</button>
-
-<div id="imageStatus">
-Décris ton image et ZEN essaiera de la créer.
+<div id="status" class="status">
+ZEN est prêt à discuter.
 </div>
 
-<img id="generatedImage" alt="Image créée par ZEN">
+</div>
 
 </div>
 
 <div class="footer">
-TECH WATCH • ZEN V6
+TECH WATCH • ZEN V7 • INTELLIGENCE ARTIFICIELLE
 </div>
 
+</main>
 </div>
 
 <script src="https://js.puter.com/v2/"></script>
@@ -192,108 +351,256 @@ TECH WATCH • ZEN V6
 // HORLOGE
 
 function updateClock() {
-  const now = new Date(Date.now() - 60 * 60 * 1000);
+  const now = new Date(Date.now() - 3600000);
 
   document.getElementById("clock").textContent =
     now.toLocaleTimeString("fr-FR");
 
   document.getElementById("date").textContent =
-    now.toLocaleDateString("fr-FR", {
-      weekday: "long",
-      day: "numeric",
-      month: "long"
-    });
+    now.toLocaleDateString("fr-FR");
 }
 
 setInterval(updateClock, 1000);
 updateClock();
 
 
-// MÉMOIRE
+// DONNÉES
 
-let history = [];
+let projects = [];
+let conversations = [];
+let activeChat = null;
 let memory = [];
 
 try {
-  history = JSON.parse(localStorage.getItem("zen_history") || "[]");
+  projects = JSON.parse(localStorage.getItem("zen_projects") || "[]");
+  conversations = JSON.parse(localStorage.getItem("zen_chats") || "[]");
   memory = JSON.parse(localStorage.getItem("zen_memory") || "[]");
 
-  if (!Array.isArray(history)) history = [];
+  if (!Array.isArray(projects)) projects = [];
+  if (!Array.isArray(conversations)) conversations = [];
   if (!Array.isArray(memory)) memory = [];
-} catch {
-  history = [];
+
+} catch(error) {
+  projects = [];
+  conversations = [];
   memory = [];
 }
 
-function saveHistory() {
-  localStorage.setItem("zen_history", JSON.stringify(history));
-}
-
-function saveMemory() {
+function saveData() {
+  localStorage.setItem("zen_projects", JSON.stringify(projects));
+  localStorage.setItem("zen_chats", JSON.stringify(conversations));
   localStorage.setItem("zen_memory", JSON.stringify(memory));
 }
 
+function currentChat() {
+  return conversations.find(c => c.id === activeChat);
+}
 
-// AFFICHAGE
 
-function displayHistory() {
-  const answer = document.getElementById("answer");
+// NOUVELLE DISCUSSION
 
-  if (history.length === 0) {
-    answer.textContent =
-      "Bonjour ! Je suis ZEN, ton assistant intelligent.";
+function newChat() {
+  const chat = {
+    id: Date.now().toString() + Math.random().toString(36).slice(2),
+    title: "Nouvelle discussion",
+    projectId: null,
+    messages: []
+  };
+
+  conversations.unshift(chat);
+  activeChat = chat.id;
+
+  saveData();
+  renderAll();
+}
+
+
+// NOUVEAU PROJET
+
+function createProject() {
+  const name = prompt("Quel est le nom de ton projet ?");
+
+  if (!name || !name.trim()) return;
+
+  const project = {
+    id: Date.now().toString() + Math.random().toString(36).slice(2),
+    name: name.trim()
+  };
+
+  projects.push(project);
+  saveData();
+  renderAll();
+
+  newChat();
+  const chat = currentChat();
+  chat.projectId = project.id;
+
+  saveData();
+  renderAll();
+}
+
+
+// SÉLECTION D'UN PROJET
+
+function selectProject(id) {
+  const existing = conversations.find(c => c.projectId === id);
+
+  if (existing) {
+    activeChat = existing.id;
+  } else {
+    newChat();
+    currentChat().projectId = id;
+  }
+
+  saveData();
+  renderAll();
+}
+
+
+// AFFICHAGE DES MENUS
+
+function renderAll() {
+  const projectList = document.getElementById("projectList");
+  const chatList = document.getElementById("chatList");
+
+  projectList.innerHTML = "";
+  chatList.innerHTML = "";
+
+  projects.forEach(project => {
+    const div = document.createElement("div");
+
+    div.className = "project-item";
+    div.textContent = "📁 " + project.name;
+
+    div.onclick = () => selectProject(project.id);
+
+    projectList.appendChild(div);
+  });
+
+  conversations.forEach(chat => {
+    const div = document.createElement("div");
+
+    div.className =
+      "chat-item" + (chat.id === activeChat ? " active" : "");
+
+    div.textContent = "💬 " + chat.title;
+
+    div.onclick = () => {
+      activeChat = chat.id;
+      renderAll();
+    };
+
+    chatList.appendChild(div);
+  });
+
+  renderMessages();
+}
+
+
+// AFFICHAGE DES MESSAGES
+
+function renderMessages() {
+  const container = document.getElementById("messages");
+  const welcome = document.getElementById("welcome");
+  const title = document.getElementById("chatTitle");
+
+  container.innerHTML = "";
+
+  const chat = currentChat();
+
+  if (!chat) {
+    title.textContent = "ZEN";
+    welcome.style.display = "block";
     return;
   }
 
-  answer.textContent = history.map(message => {
-    return (message.role === "user" ? "TOI : " : "ZEN : ")
-      + message.text;
-  }).join("\n\n");
+  title.textContent = chat.title;
 
-  answer.scrollTop = answer.scrollHeight;
+  welcome.style.display =
+    chat.messages.length ? "none" : "block";
+
+  chat.messages.forEach(message => {
+    const div = document.createElement("div");
+
+    div.className =
+      "message " + (message.role === "user" ? "user" : "zen");
+
+    if (message.text) {
+      const text = document.createElement("div");
+      text.textContent = message.text;
+      div.appendChild(text);
+    }
+
+    if (message.image) {
+      const img = document.createElement("img");
+      img.src = message.image;
+      img.alt = "Image créée par ZEN";
+      div.appendChild(img);
+    }
+
+    container.appendChild(div);
+  });
+
+  container.scrollTop = container.scrollHeight;
 }
 
-displayHistory();
 
+// AJOUTER UN MESSAGE
 
-// MÉMORISER
+function addMessage(role, text, image = null) {
+  let chat = currentChat();
 
-function rememberInformation(question) {
-  const command = question.match(
-    /^(retiens que|souviens-toi que|mémorise que)\s+(.+)$/i
-  );
-
-  if (!command) return;
-
-  const souvenir = command[2].trim();
-
-  if (souvenir && !memory.includes(souvenir)) {
-    memory.push(souvenir);
-    memory = memory.slice(-30);
-    saveMemory();
+  if (!chat) {
+    newChat();
+    chat = currentChat();
   }
+
+  chat.messages.push({
+    role,
+    text,
+    image
+  });
+
+  if (chat.title === "Nouvelle discussion" && role === "user") {
+    chat.title = text.slice(0, 35);
+  }
+
+  saveData();
+  renderAll();
 }
 
 
-// DISCUSSION AVEC ZEN
+// DISCUSSION AVEC GEMINI
 
 async function askAI() {
   const input = document.getElementById("question");
   const button = document.getElementById("sendButton");
-  const answer = document.getElementById("answer");
+  const status = document.getElementById("status");
 
   const question = input.value.trim();
 
-  if (!question) {
-    answer.textContent = "Écris une question avant d'envoyer.";
-    return;
+  if (!question) return;
+
+  let chat = currentChat();
+
+  if (!chat) {
+    newChat();
+    chat = currentChat();
   }
 
+  const history = chat.messages
+    .filter(m => m.text && !m.image)
+    .map(m => ({
+      role: m.role === "user" ? "user" : "model",
+      text: m.text
+    }));
+
+  addMessage("user", question);
+
+  input.value = "";
   button.disabled = true;
   button.textContent = "ZEN RÉFLÉCHIT...";
-  answer.textContent = "ZEN prépare sa réponse...";
-
-  rememberInformation(question);
+  status.textContent = "ZEN prépare sa réponse...";
 
   try {
     const response = await fetch(
@@ -321,100 +628,92 @@ async function askAI() {
       throw new Error("ZEN n'a pas répondu.");
     }
 
-    history.push(
-      { role: "user", text: question },
-      { role: "model", text: data.answer }
+    addMessage("model", data.answer);
+
+    const command = question.match(
+      /^(retiens que|souviens-toi que|mémorise que)\s+(.+)$/i
     );
 
-    history = history.slice(-30);
+    if (command) {
+      const souvenir = command[2].trim();
 
-    saveHistory();
-    displayHistory();
+      if (souvenir && !memory.includes(souvenir)) {
+        memory.push(souvenir);
+        memory = memory.slice(-30);
+        saveData();
+      }
+    }
 
-    input.value = "";
+    status.textContent = "ZEN est prêt.";
 
-  } catch (error) {
-    answer.textContent =
-      "Connexion impossible : " + error.message;
+  } catch(error) {
+    addMessage("model", "Connexion impossible : " + error.message);
+    status.textContent = "Erreur de connexion.";
   } finally {
     button.disabled = false;
-    button.textContent = "ENVOYER";
+    button.textContent = "Envoyer";
   }
 }
 
 
-// GÉNÉRATION D'IMAGES PUTER.JS
+// GÉNÉRATION D'IMAGES
 
 async function generateImage() {
-  const input = document.getElementById("imagePrompt");
+  const input = document.getElementById("question");
   const button = document.getElementById("imageButton");
-  const status = document.getElementById("imageStatus");
-  const image = document.getElementById("generatedImage");
+  const status = document.getElementById("status");
 
   const prompt = input.value.trim();
 
   if (!prompt) {
-    status.textContent = "Décris d'abord ton image.";
+    status.textContent = "Décris d'abord l'image à créer.";
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "ZEN CRÉE TON IMAGE...";
-  status.textContent = "🎨 Génération de ton image en cours...";
+  let chat = currentChat();
 
-  image.style.display = "none";
+  if (!chat) {
+    newChat();
+    chat = currentChat();
+  }
+
+  addMessage("user", "🎨 Crée une image : " + prompt);
+
+  input.value = "";
+  button.disabled = true;
+  button.textContent = "GÉNÉRATION...";
+  status.textContent = "ZEN crée ton image...";
 
   try {
     const result = await puter.ai.txt2img(prompt);
 
-    if (!result || !result.src) {
-      throw new Error("Aucune image reçue.");
+    let imageURL = "";
+
+    if (result instanceof HTMLImageElement) {
+      imageURL = result.src;
+    } else if (typeof result === "string") {
+      imageURL = result;
     }
 
-    image.onload = function() {
-      image.style.display = "block";
-      status.textContent = "🎉 Image créée avec succès par ZEN !";
-    };
+    if (!imageURL) {
+      throw new Error("Image non reçue.");
+    }
 
-    image.onerror = function() {
-      status.textContent = "Impossible d'afficher l'image.";
-    };
+    addMessage("model", "🎉 Voici ton image créée par ZEN :", imageURL);
 
-    image.src = result.src;
+    status.textContent = "Image créée avec succès !";
 
-  } catch (error) {
-    status.textContent = "Erreur : " + error.message;
+  } catch(error) {
+    addMessage("model", "Erreur de génération : " + error.message);
+    status.textContent = "La génération a échoué.";
   } finally {
     button.disabled = false;
-    button.textContent = "🎨 CRÉER UNE IMAGE";
+    button.textContent = "🎨 Créer une image";
   }
 }
 
 
-// EFFACER LES CONVERSATIONS
-
-function clearHistory() {
-  if (!confirm("Effacer les conversations ?")) return;
-
-  history = [];
-  localStorage.removeItem("zen_history");
-  displayHistory();
-}
-
-
-// EFFACER LES SOUVENIRS
-
-function clearMemory() {
-  if (!confirm("Effacer les souvenirs de ZEN ?")) return;
-
-  memory = [];
-  localStorage.removeItem("zen_memory");
-
-  alert("Les souvenirs ont été effacés.");
-}
-
-
-// TOUCHE ENTRÉE
+// ENTRÉE POUR ENVOYER
 
 document.getElementById("question")
 .addEventListener("keydown", function(event) {
@@ -423,12 +722,16 @@ document.getElementById("question")
   }
 });
 
-document.getElementById("imagePrompt")
-.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    generateImage();
-  }
-});
+
+// DÉMARRAGE
+
+if (conversations.length > 0) {
+  activeChat = conversations[0].id;
+} else {
+  newChat();
+}
+
+renderAll();
 
 </script>
 
