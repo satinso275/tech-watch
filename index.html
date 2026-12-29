@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TECH WATCH - ZEN V7</title>
+<title>TECH WATCH - ZEN V9</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -16,12 +16,7 @@ body {
   color: white;
 }
 
-.app {
-  display: flex;
-  min-height: 100vh;
-}
-
-/* MENU */
+.app { display: flex; min-height: 100vh; }
 
 .sidebar {
   width: 270px;
@@ -56,14 +51,8 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  filter: brightness(1.15);
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: wait;
-}
+button:hover { filter: brightness(1.15); }
+button:disabled { opacity: .5; cursor: wait; }
 
 .section-title {
   color: #829bb5;
@@ -72,8 +61,7 @@ button:disabled {
   margin-top: 15px;
 }
 
-.project-item,
-.chat-item {
+.project-item, .chat-item {
   padding: 11px;
   border-radius: 9px;
   cursor: pointer;
@@ -81,10 +69,7 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-.project-item:hover,
-.chat-item:hover {
-  background: #263a51;
-}
+.project-item:hover, .chat-item:hover { background: #263a51; }
 
 .active {
   background: #263f5b;
@@ -105,8 +90,6 @@ button:disabled {
   font-size: 12px;
 }
 
-/* CONTENU */
-
 .main {
   flex: 1;
   min-width: 0;
@@ -124,15 +107,8 @@ button:disabled {
   gap: 10px;
 }
 
-.topbar h2 {
-  margin: 0;
-  font-size: 19px;
-}
-
-.clock {
-  color: #55baff;
-  font-size: 14px;
-}
+.topbar h2 { margin: 0; font-size: 19px; }
+.clock { color: #55baff; font-size: 14px; }
 
 .content {
   width: 100%;
@@ -154,9 +130,7 @@ button:disabled {
   font-size: 35px;
 }
 
-.welcome p {
-  color: #9bb1c8;
-}
+.welcome p { color: #9bb1c8; }
 
 .messages {
   display: flex;
@@ -194,6 +168,18 @@ button:disabled {
   margin-top: 12px;
 }
 
+.message-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.message-tools button {
+  background: #203c55;
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
 .input-area {
   position: sticky;
   bottom: 0;
@@ -217,15 +203,15 @@ button:disabled {
 .actions {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
-.actions button {
-  flex: 1;
-}
+.actions button { flex: 1; min-width: 100px; }
 
-.image-btn {
-  background: #874cff;
-}
+.image-btn { background: #874cff; }
+.mic-btn { background: #008e83; }
+.stop-btn { background: #a63e4a; }
+.voice-btn { background: #405a78; }
 
 .status {
   color: #9bb8d5;
@@ -241,17 +227,12 @@ button:disabled {
 }
 
 @media(max-width:650px) {
-  .sidebar {
-    width: 145px;
-    padding: 10px;
-  }
-
+  .sidebar { width: 145px; padding: 10px; }
   .logo { font-size: 16px; }
   .content { padding: 12px; }
   .topbar { padding: 13px; }
   .topbar h2 { font-size: 15px; }
   .clock { font-size: 11px; }
-  .actions { flex-direction: column; }
   .welcome h1 { font-size: 26px; }
 }
 
@@ -271,13 +252,8 @@ button:disabled {
 
 <div class="logo">⌚ TECH WATCH</div>
 
-<button class="menu-btn" onclick="newChat()">
-＋ Nouvelle discussion
-</button>
-
-<button class="menu-btn" onclick="createProject()">
-📁 Nouveau projet
-</button>
+<button class="menu-btn" onclick="newChat()">＋ Nouvelle discussion</button>
+<button class="menu-btn" onclick="createProject()">📁 Nouveau projet</button>
 
 <div class="section-title">MES PROJETS</div>
 <div id="projectList"></div>
@@ -286,8 +262,8 @@ button:disabled {
 <div class="chat-list" id="chatList"></div>
 
 <div class="sidebar-bottom">
-🤖 ZEN V7<br>
-● Assistant actif
+🤖 ZEN V9<br>
+● Assistant vocal activable
 </div>
 
 </aside>
@@ -307,7 +283,7 @@ button:disabled {
 <div id="welcome" class="welcome">
 <h1>Bonjour !</h1>
 <h2>Je suis ZEN 🤖</h2>
-<p>Que veux-tu faire aujourd'hui ?</p>
+<p>Tu peux m'écrire ou me parler !</p>
 </div>
 
 <div id="messages" class="messages"></div>
@@ -315,30 +291,36 @@ button:disabled {
 <div class="input-area">
 
 <input id="question"
-placeholder="Écris un message à ZEN..."
+placeholder="Écris ou dicte un message à ZEN..."
 autocomplete="off">
 
 <div class="actions">
-<button id="sendButton" onclick="askAI()">
-Envoyer
+<button id="sendButton" onclick="askAI()">Envoyer</button>
+
+<button class="mic-btn" id="micButton" onclick="toggleListening()">
+🎤 Parler
 </button>
 
-<button class="image-btn" id="imageButton"
-onclick="generateImage()">
+<button class="voice-btn" onclick="speakLastAnswer()">
+🔊 Lire la réponse
+</button>
+
+<button class="stop-btn" onclick="stopVoice()">
+⏹ Arrêter la voix
+</button>
+
+<button class="image-btn" id="imageButton" onclick="generateImage()">
 🎨 Créer une image
 </button>
 </div>
 
-<div id="status" class="status">
-ZEN est prêt à discuter.
-</div>
+<div id="status" class="status">ZEN est prêt à discuter.</div>
 
 </div>
-
 </div>
 
 <div class="footer">
-TECH WATCH • ZEN V7 • INTELLIGENCE ARTIFICIELLE
+TECH WATCH • ZEN V9 • ASSISTANT VOCAL
 </div>
 
 </main>
@@ -379,7 +361,6 @@ try {
   if (!Array.isArray(projects)) projects = [];
   if (!Array.isArray(conversations)) conversations = [];
   if (!Array.isArray(memory)) memory = [];
-
 } catch(error) {
   projects = [];
   conversations = [];
@@ -397,7 +378,7 @@ function currentChat() {
 }
 
 
-// NOUVELLE DISCUSSION
+// DISCUSSIONS ET PROJETS
 
 function newChat() {
   const chat = {
@@ -409,13 +390,9 @@ function newChat() {
 
   conversations.unshift(chat);
   activeChat = chat.id;
-
   saveData();
   renderAll();
 }
-
-
-// NOUVEAU PROJET
 
 function createProject() {
   const name = prompt("Quel est le nom de ton projet ?");
@@ -432,15 +409,11 @@ function createProject() {
   renderAll();
 
   newChat();
-  const chat = currentChat();
-  chat.projectId = project.id;
+  currentChat().projectId = project.id;
 
   saveData();
   renderAll();
 }
-
-
-// SÉLECTION D'UN PROJET
 
 function selectProject(id) {
   const existing = conversations.find(c => c.projectId === id);
@@ -456,9 +429,6 @@ function selectProject(id) {
   renderAll();
 }
 
-
-// AFFICHAGE DES MENUS
-
 function renderAll() {
   const projectList = document.getElementById("projectList");
   const chatList = document.getElementById("chatList");
@@ -468,12 +438,9 @@ function renderAll() {
 
   projects.forEach(project => {
     const div = document.createElement("div");
-
     div.className = "project-item";
     div.textContent = "📁 " + project.name;
-
     div.onclick = () => selectProject(project.id);
-
     projectList.appendChild(div);
   });
 
@@ -515,11 +482,9 @@ function renderMessages() {
   }
 
   title.textContent = chat.title;
+  welcome.style.display = chat.messages.length ? "none" : "block";
 
-  welcome.style.display =
-    chat.messages.length ? "none" : "block";
-
-  chat.messages.forEach(message => {
+  chat.messages.forEach((message, index) => {
     const div = document.createElement("div");
 
     div.className =
@@ -536,6 +501,18 @@ function renderMessages() {
       img.src = message.image;
       img.alt = "Image créée par ZEN";
       div.appendChild(img);
+    }
+
+    if (message.role === "model" && message.text) {
+      const tools = document.createElement("div");
+      tools.className = "message-tools";
+
+      const speakButton = document.createElement("button");
+      speakButton.textContent = "🔊 Écouter cette réponse";
+      speakButton.onclick = () => speakText(message.text);
+
+      tools.appendChild(speakButton);
+      div.appendChild(tools);
     }
 
     container.appendChild(div);
@@ -555,11 +532,7 @@ function addMessage(role, text, image = null) {
     chat = currentChat();
   }
 
-  chat.messages.push({
-    role,
-    text,
-    image
-  });
+  chat.messages.push({ role, text, image });
 
   if (chat.title === "Nouvelle discussion" && role === "user") {
     chat.title = text.slice(0, 35);
@@ -579,7 +552,7 @@ async function askAI() {
 
   const question = input.value.trim();
 
-  if (!question) return;
+  if (!question || button.disabled) return;
 
   let chat = currentChat();
 
@@ -607,13 +580,11 @@ async function askAI() {
       "https://tech-watch-api.onrender.com/api/ask",
       {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          question: question,
-          history: history.slice(-12),
-          memory: memory
+          question,
+          history: history.slice(-24),
+          memory
         })
       }
     );
@@ -630,6 +601,13 @@ async function askAI() {
 
     addMessage("model", data.answer);
 
+    if (data.finishReason === "MAX_TOKENS") {
+      status.textContent =
+        "Réponse terminée par la limite de longueur. Tu peux demander la suite.";
+    } else {
+      status.textContent = "ZEN est prêt.";
+    }
+
     const command = question.match(
       /^(retiens que|souviens-toi que|mémorise que)\s+(.+)$/i
     );
@@ -644,8 +622,6 @@ async function askAI() {
       }
     }
 
-    status.textContent = "ZEN est prêt.";
-
   } catch(error) {
     addMessage("model", "Connexion impossible : " + error.message);
     status.textContent = "Erreur de connexion.";
@@ -653,6 +629,137 @@ async function askAI() {
     button.disabled = false;
     button.textContent = "Envoyer";
   }
+}
+
+
+// RECONNAISSANCE VOCALE
+
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognition = null;
+let listening = false;
+
+function toggleListening() {
+  const status = document.getElementById("status");
+  const micButton = document.getElementById("micButton");
+
+  if (!SpeechRecognition) {
+    status.textContent =
+      "La reconnaissance vocale n'est pas disponible dans ce navigateur. Essaie Chrome ou Edge.";
+    return;
+  }
+
+  if (listening) {
+    recognition.stop();
+    return;
+  }
+
+  recognition = new SpeechRecognition();
+  recognition.lang = "fr-FR";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    listening = true;
+    micButton.textContent = "🔴 Écoute en cours...";
+    status.textContent = "ZEN t'écoute. Parle maintenant.";
+  };
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    document.getElementById("question").value = transcript;
+    status.textContent = "Message reconnu. Envoi en cours...";
+    askAI();
+  };
+
+  recognition.onerror = (event) => {
+    status.textContent =
+      "Problème de microphone : " + event.error;
+  };
+
+  recognition.onend = () => {
+    listening = false;
+    micButton.textContent = "🎤 Parler";
+  };
+
+  try {
+    recognition.start();
+  } catch(error) {
+    status.textContent = "Impossible de démarrer le microphone.";
+  }
+}
+
+
+// VOIX DE ZEN
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("status").textContent =
+      "La lecture vocale n'est pas disponible dans ce navigateur.";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const cleanText = text
+    .replace(/```[\s\S]*?```/g, " bloc de code omis ")
+    .replace(/[#*_`>]/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+
+  const utterance = new SpeechSynthesisUtterance(cleanText);
+
+  utterance.lang = "fr-FR";
+  utterance.rate = 1;
+  utterance.pitch = 1;
+
+  utterance.onstart = () => {
+    document.getElementById("status").textContent =
+      "ZEN est en train de parler...";
+  };
+
+  utterance.onend = () => {
+    document.getElementById("status").textContent =
+      "ZEN a terminé de parler.";
+  };
+
+  utterance.onerror = () => {
+    document.getElementById("status").textContent =
+      "La lecture vocale a rencontré un problème.";
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function speakLastAnswer() {
+  const chat = currentChat();
+
+  if (!chat) return;
+
+  const lastAnswer = [...chat.messages]
+    .reverse()
+    .find(m => m.role === "model" && m.text);
+
+  if (!lastAnswer) {
+    document.getElementById("status").textContent =
+      "ZEN n'a pas encore donné de réponse.";
+    return;
+  }
+
+  speakText(lastAnswer.text);
+}
+
+function stopVoice() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  if (recognition && listening) {
+    recognition.stop();
+  }
+
+  document.getElementById("status").textContent =
+    "Lecture et écoute arrêtées.";
 }
 
 
@@ -669,6 +776,8 @@ async function generateImage() {
     status.textContent = "Décris d'abord l'image à créer.";
     return;
   }
+
+  if (button.disabled) return;
 
   let chat = currentChat();
 
@@ -700,7 +809,6 @@ async function generateImage() {
     }
 
     addMessage("model", "🎉 Voici ton image créée par ZEN :", imageURL);
-
     status.textContent = "Image créée avec succès !";
 
   } catch(error) {
@@ -737,4 +845,6 @@ renderAll();
 
 </body>
 </html>
+
+
 
