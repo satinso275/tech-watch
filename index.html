@@ -1,314 +1,459 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TECH WATCH - ZEN V10</title>
+<title>TECH WATCH - V11</title>
 
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0b1420;
-  color: white;
-}
-
-.app { display: flex; min-height: 100vh; }
-
-.sidebar {
-  width: 270px;
-  background: #111d2b;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  border-right: 1px solid #26384c;
-  flex-shrink: 0;
-}
-
-.logo {
-  color: #49b7ff;
-  font-size: 23px;
-  font-weight: bold;
-  margin-bottom: 15px;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#091321;
+  color:white;
 }
 
 button {
-  border: none;
-  border-radius: 10px;
-  padding: 12px;
-  color: white;
-  background: #087fe5;
-  font-weight: bold;
-  cursor: pointer;
+  border:0;
+  border-radius:10px;
+  padding:11px 14px;
+  background:#087fe5;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-button:hover { filter: brightness(1.15); }
-button:disabled { opacity: .5; cursor: wait; }
+button:hover { filter:brightness(1.15); }
+button:disabled { opacity:.5; cursor:wait; }
+
+input, textarea {
+  font:inherit;
+}
+
+.app {
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:245px;
+  flex-shrink:0;
+  background:#111e2d;
+  border-right:1px solid #26384c;
+  padding:17px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.logo {
+  color:#55baff;
+  font-size:22px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
 
 .menu-btn {
-  background: #20334a;
-  text-align: left;
+  width:100%;
+  text-align:left;
+  background:#20334a;
+}
+
+.nav-active {
+  background:#087fe5;
+  border:1px solid #55baff;
 }
 
 .section-title {
-  color: #829bb5;
-  font-size: 11px;
-  font-weight: bold;
-  margin-top: 15px;
+  color:#829bb5;
+  font-size:11px;
+  font-weight:bold;
+  margin-top:15px;
 }
 
-.project-item, .chat-item {
-  padding: 11px;
-  border-radius: 9px;
-  cursor: pointer;
-  font-size: 13px;
-  overflow-wrap: anywhere;
+.project-item,.chat-item {
+  padding:10px;
+  border-radius:9px;
+  cursor:pointer;
+  font-size:13px;
+  overflow-wrap:anywhere;
 }
 
-.project-item:hover, .chat-item:hover { background: #263a51; }
-
-.active {
-  background: #263f5b;
-  border: 1px solid #368bc7;
-}
+.project-item:hover,.chat-item:hover { background:#263a51; }
+.active { background:#263f5b; border:1px solid #368bc7; }
 
 .chat-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  overflow-y: auto;
-  max-height: 40vh;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  overflow-y:auto;
+  max-height:35vh;
 }
 
 .sidebar-bottom {
-  margin-top: auto;
-  color: #7f9ab4;
-  font-size: 12px;
+  margin-top:auto;
+  color:#7f9ab4;
+  font-size:12px;
+  line-height:1.8;
 }
 
 .main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
 }
 
 .topbar {
-  padding: 17px 22px;
-  border-bottom: 1px solid #26384c;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  padding:16px 22px;
+  border-bottom:1px solid #26384c;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
 
-.topbar h2 { margin: 0; font-size: 19px; }
-.clock { color: #55baff; font-size: 14px; }
+.topbar h2 { margin:0; font-size:19px; }
+.clock { color:#55baff; font-size:13px; text-align:right; }
 
 .content {
-  width: 100%;
-  max-width: 850px;
-  margin: auto;
-  padding: 25px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+  width:100%;
+  max-width:900px;
+  margin:auto;
+  padding:22px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
 }
+
+.page-view { display:none; }
+.page-view.page-active { display:block; }
 
 .welcome {
-  text-align: center;
-  margin: auto;
+  text-align:center;
+  margin:auto;
+  padding:25px 0;
 }
 
-.welcome h1 {
-  color: #55baff;
-  font-size: 35px;
-}
+.welcome h1 { color:#55baff; font-size:34px; }
 
-.welcome p { color: #9bb1c8; }
+.welcome p { color:#9bb1c8; }
 
 .messages {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding-bottom: 25px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  padding-bottom:20px;
 }
 
 .message {
-  padding: 15px;
-  border-radius: 15px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-size: 14px;
+  padding:14px;
+  border-radius:15px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:14px;
 }
 
 .user {
-  background: #1c3650;
-  align-self: flex-end;
-  max-width: 85%;
+  background:#1c3650;
+  align-self:flex-end;
+  max-width:85%;
 }
 
 .zen {
-  background: #142638;
-  align-self: flex-start;
-  max-width: 95%;
-  width: 100%;
+  background:#142638;
+  align-self:flex-start;
+  max-width:95%;
+  width:100%;
 }
 
 .message img {
-  display: block;
-  max-width: 100%;
-  border-radius: 12px;
-  margin-top: 12px;
+  display:block;
+  max-width:100%;
+  border-radius:12px;
+  margin-top:12px;
 }
 
 .message-tools {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 10px;
+  display:flex;
+  justify-content:flex-end;
+  margin-top:10px;
 }
 
 .message-tools button {
-  background: #203c55;
-  font-size: 12px;
-  padding: 8px 12px;
+  background:#203c55;
+  font-size:12px;
 }
 
 .input-area {
-  position: sticky;
-  bottom: 0;
-  background: #0b1420;
-  padding: 15px 0;
-  border-top: 1px solid #26384c;
+  position:sticky;
+  bottom:0;
+  background:#091321;
+  padding:14px 0;
+  border-top:1px solid #26384c;
 }
 
 .input-area input {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #344b63;
-  background: #142638;
-  color: white;
-  border-radius: 12px;
-  outline: none;
-  font-size: 14px;
-  margin-bottom: 9px;
+  width:100%;
+  padding:14px;
+  border:1px solid #344b63;
+  background:#142638;
+  color:white;
+  border-radius:12px;
+  outline:none;
+  margin-bottom:9px;
 }
 
 .actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
 }
 
-.actions button { flex: 1; min-width: 100px; }
+.actions button { flex:1; min-width:100px; }
 
-.image-btn { background: #874cff; }
-.mic-btn { background: #008e83; }
-.stop-btn { background: #a63e4a; }
-.voice-btn { background: #405a78; }
+.image-btn { background:#874cff; }
+.mic-btn { background:#008e83; }
+.stop-btn { background:#a63e4a; }
+.voice-btn { background:#405a78; }
 
 .status {
-  color: #9bb8d5;
-  font-size: 12px;
-  margin-top: 10px;
+  color:#9bb8d5;
+  font-size:12px;
+  margin-top:9px;
 }
 
 .footer {
-  text-align: center;
-  color: #627c96;
-  font-size: 11px;
-  padding: 15px;
+  text-align:center;
+  color:#627c96;
+  font-size:11px;
+  padding:15px;
 }
 
-/* FENÊTRE MÉMOIRE */
+/* ACCUEIL */
+
+.home-hero {
+  background:linear-gradient(135deg,#123b60,#38246c);
+  border:1px solid #347bb5;
+  border-radius:20px;
+  padding:32px;
+  margin-bottom:25px;
+}
+
+.home-hero h1 {
+  font-size:36px;
+  color:#65c5ff;
+  margin:0 0 12px;
+}
+
+.home-hero p {
+  color:#d1e5f7;
+  line-height:1.6;
+}
+
+.home-grid,.games-grid,.apps-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+}
+
+.home-card,.game-card,.app-card {
+  background:#142638;
+  border:1px solid #294866;
+  border-radius:16px;
+  padding:20px;
+}
+
+.home-card h3,.game-card h3,.app-card h3 {
+  color:#65c5ff;
+}
+
+.home-card p,.game-card p,.app-card p {
+  color:#9bb1c8;
+  line-height:1.5;
+}
+
+.home-card button,.game-card button,.app-card button {
+  margin-top:9px;
+}
+
+/* JEUX */
+
+.game-board {
+  display:grid;
+  grid-template-columns:repeat(3,70px);
+  gap:7px;
+  margin:15px 0;
+}
+
+.game-cell {
+  height:70px;
+  font-size:27px;
+  background:#203950;
+  border:1px solid #368bc7;
+}
+
+.game-status {
+  color:#65c5ff;
+  min-height:25px;
+  margin-top:10px;
+}
+
+/* APPLICATIONS */
+
+.app-card {
+  min-height:190px;
+}
+
+.app-card .app-icon {
+  font-size:35px;
+}
+
+.app-panel {
+  display:none;
+  background:#142638;
+  border:1px solid #294866;
+  border-radius:16px;
+  padding:20px;
+  margin-top:20px;
+}
+
+.app-panel.active-panel { display:block; }
+
+.tok-feed {
+  max-width:440px;
+  margin:15px auto;
+}
+
+.tok-video {
+  width:100%;
+  max-height:540px;
+  background:#000;
+  border-radius:14px;
+  display:block;
+}
+
+.tok-post {
+  background:#203950;
+  padding:13px;
+  border-radius:14px;
+  margin:15px 0;
+}
+
+.tok-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+.tok-comment {
+  width:100%;
+  padding:11px;
+  border:1px solid #344b63;
+  border-radius:9px;
+  background:#091321;
+  color:white;
+  margin-top:10px;
+}
+
+.note-input {
+  width:100%;
+  min-height:130px;
+  padding:13px;
+  background:#091321;
+  color:white;
+  border:1px solid #344b63;
+  border-radius:10px;
+  resize:vertical;
+}
+
+.note-item {
+  padding:13px;
+  background:#203950;
+  border-radius:10px;
+  margin-top:10px;
+  overflow-wrap:anywhere;
+}
 
 .memory-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.75);
-  z-index: 100;
-  justify-content: center;
-  align-items: center;
-  padding: 15px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  z-index:100;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
 }
 
 .memory-window {
-  background: #142638;
-  border: 1px solid #368bc7;
-  border-radius: 16px;
-  width: 100%;
-  max-width: 500px;
-  max-height: 85vh;
-  overflow-y: auto;
-  padding: 22px;
+  background:#142638;
+  border:1px solid #368bc7;
+  border-radius:16px;
+  width:100%;
+  max-width:500px;
+  max-height:85vh;
+  overflow-y:auto;
+  padding:22px;
 }
 
-.memory-window h2 {
-  color: #55baff;
-  margin-top: 0;
-}
+.memory-window h2 { color:#55baff; }
 
 .memory-window input {
-  width: 100%;
-  padding: 13px;
-  background: #0b1420;
-  color: white;
-  border: 1px solid #344b63;
-  border-radius: 9px;
-  margin: 8px 0;
+  width:100%;
+  padding:13px;
+  background:#091321;
+  color:white;
+  border:1px solid #344b63;
+  border-radius:9px;
+  margin:8px 0;
 }
 
 .memory-item {
-  background: #203950;
-  border-radius: 9px;
-  padding: 12px;
-  margin: 9px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  overflow-wrap: anywhere;
+  background:#203950;
+  border-radius:9px;
+  padding:12px;
+  margin:9px 0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  overflow-wrap:anywhere;
 }
 
-.memory-item span { flex: 1; font-size: 13px; }
+.memory-item span { flex:1; font-size:13px; }
 
-.delete-memory {
-  background: #a63e4a;
-  padding: 8px;
-}
+.delete-memory,.clear-memory { background:#a63e4a; }
+.close-memory { background:#405a78; }
 
 .memory-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 15px;
-  flex-wrap: wrap;
+  display:flex;
+  gap:8px;
+  margin-top:15px;
+  flex-wrap:wrap;
 }
 
-.memory-actions button { flex: 1; }
+.memory-actions button { flex:1; }
 
-.close-memory { background: #405a78; }
-.clear-memory { background: #a63e4a; }
-
-@media(max-width:650px) {
-  .sidebar { width: 145px; padding: 10px; }
-  .logo { font-size: 16px; }
-  .content { padding: 12px; }
-  .topbar { padding: 13px; }
-  .topbar h2 { font-size: 15px; }
-  .clock { font-size: 11px; }
-  .welcome h1 { font-size: 26px; }
+@media(max-width:700px) {
+  .sidebar { width:155px; padding:10px; }
+  .logo { font-size:16px; }
+  .content { padding:12px; }
+  .topbar { padding:12px; }
+  .topbar h2 { font-size:15px; }
+  .home-hero { padding:20px; }
+  .home-hero h1 { font-size:26px; }
+  .sidebar button { font-size:11px; padding:9px 6px; }
+  .project-item,.chat-item { font-size:11px; padding:8px 5px; }
 }
 
-@media(max-width:380px) {
-  .sidebar { width: 115px; }
-  .sidebar button { font-size: 11px; padding: 9px 5px; }
-  .project-item, .chat-item { font-size: 11px; padding: 8px 5px; }
+@media(max-width:390px) {
+  .sidebar { width:120px; }
 }
 </style>
 </head>
@@ -321,6 +466,11 @@ button:disabled { opacity: .5; cursor: wait; }
 
 <div class="logo">⌚ TECH WATCH</div>
 
+<button class="menu-btn nav-active" id="homeNav" onclick="showPage('home')">🏠 Accueil</button>
+<button class="menu-btn" id="assistantNav" onclick="showPage('assistant')">🤖 Assistant ZEN</button>
+<button class="menu-btn" id="gamesNav" onclick="showPage('games')">🎮 Jeux</button>
+<button class="menu-btn" id="appsNav" onclick="showPage('apps')">📱 Applications</button>
+
 <button class="menu-btn" onclick="newChat()">＋ Nouvelle discussion</button>
 <button class="menu-btn" onclick="createProject()">📁 Nouveau projet</button>
 <button class="menu-btn" onclick="openMemory()">🧠 Ma mémoire</button>
@@ -332,8 +482,8 @@ button:disabled { opacity: .5; cursor: wait; }
 <div class="chat-list" id="chatList"></div>
 
 <div class="sidebar-bottom">
-🤖 ZEN V10<br>
-● Mémoire intelligente activée
+🤖 ZEN V11<br>
+● Système actif
 </div>
 
 </aside>
@@ -341,7 +491,7 @@ button:disabled { opacity: .5; cursor: wait; }
 <main class="main">
 
 <header class="topbar">
-<h2 id="chatTitle">Nouvelle discussion</h2>
+<h2 id="chatTitle">Accueil TECH WATCH</h2>
 <div>
 <div class="clock" id="clock">00:00:00</div>
 <div id="date" class="clock"></div>
@@ -350,10 +500,190 @@ button:disabled { opacity: .5; cursor: wait; }
 
 <div class="content">
 
+<!-- ACCUEIL -->
+
+<section id="homeView" class="page-view page-active">
+
+<div class="home-hero">
+<h1>Bienvenue sur TECH WATCH 🚀</h1>
+<h2>Ton univers numérique.</h2>
+<p>
+Découvre tes applications, amuse-toi avec les jeux
+et retrouve ton assistant intelligent ZEN.
+</p>
+<button onclick="showPage('assistant')">🤖 Parler à ZEN</button>
+<button class="voice-btn" onclick="showPage('apps')">📱 Découvrir les applications</button>
+</div>
+
+<h2>Explorer TECH WATCH</h2>
+
+<div class="home-grid">
+
+<div class="home-card">
+<h3>🤖 Assistant ZEN</h3>
+<p>Pose tes questions, utilise la voix et crée des images.</p>
+<button onclick="showPage('assistant')">Ouvrir ZEN</button>
+</div>
+
+<div class="home-card">
+<h3>🎮 Jeux</h3>
+<p>Découvre les petits jeux de TECH WATCH.</p>
+<button onclick="showPage('games')">Jouer</button>
+</div>
+
+<div class="home-card">
+<h3>📱 Applications</h3>
+<p>Découvre TokTok, Notes et Music.</p>
+<button onclick="showPage('apps')">Explorer</button>
+</div>
+
+<div class="home-card">
+<h3>🧠 Mémoire</h3>
+<p>Retrouve les souvenirs enregistrés par ZEN.</p>
+<button onclick="openMemory()">Voir la mémoire</button>
+</div>
+
+</div>
+</section>
+
+<!-- JEUX -->
+
+<section id="gamesView" class="page-view">
+
+<h1>🎮 Jeux à tester</h1>
+<p style="color:#9bb1c8">Amuse-toi dans TECH WATCH !</p>
+
+<div class="games-grid">
+
+<div class="game-card">
+<h3>⭕ Morpion</h3>
+<p>Aligne trois symboles pour gagner.</p>
+
+<div class="game-board" id="ticBoard">
+<button class="game-cell" onclick="playTic(0)"></button>
+<button class="game-cell" onclick="playTic(1)"></button>
+<button class="game-cell" onclick="playTic(2)"></button>
+<button class="game-cell" onclick="playTic(3)"></button>
+<button class="game-cell" onclick="playTic(4)"></button>
+<button class="game-cell" onclick="playTic(5)"></button>
+<button class="game-cell" onclick="playTic(6)"></button>
+<button class="game-cell" onclick="playTic(7)"></button>
+<button class="game-cell" onclick="playTic(8)"></button>
+</div>
+
+<div class="game-status" id="ticStatus">Au tour de X.</div>
+<button onclick="resetTic()">Recommencer</button>
+</div>
+
+<div class="game-card">
+<h3>🔢 Devine le nombre</h3>
+<p>ZEN a choisi un nombre entre 1 et 20.</p>
+<input id="guessInput" type="number" min="1" max="20"
+placeholder="Ton nombre"
+style="width:100%;padding:12px;border-radius:9px;">
+<button onclick="checkGuess()">Valider</button>
+<button class="voice-btn" onclick="resetGuess()">Nouvelle partie</button>
+<div class="game-status" id="guessStatus">Trouve le nombre secret !</div>
+</div>
+
+</div>
+</section>
+
+<!-- APPLICATIONS -->
+
+<section id="appsView" class="page-view">
+
+<h1>📱 Applications</h1>
+<p style="color:#9bb1c8">Ton espace d'applications TECH WATCH.</p>
+
+<div class="apps-grid">
+
+<div class="app-card">
+<div class="app-icon">🎬</div>
+<h3>TokTok</h3>
+<p>Un mini réseau de vidéos courtes, avec likes et commentaires.</p>
+<button onclick="openApp('toktok')">Ouvrir TokTok</button>
+</div>
+
+<div class="app-card">
+<div class="app-icon">📝</div>
+<h3>Notes</h3>
+<p>Écris et conserve tes idées dans TECH WATCH.</p>
+<button onclick="openApp('notes')">Ouvrir Notes</button>
+</div>
+
+<div class="app-card">
+<div class="app-icon">🎵</div>
+<h3>Music</h3>
+<p>Écoute tes propres fichiers audio.</p>
+<button onclick="openApp('music')">Ouvrir Music</button>
+</div>
+
+</div>
+
+<!-- TOKTOK -->
+
+<div id="toktokPanel" class="app-panel">
+
+<h2>🎬 TokTok</h2>
+<p style="color:#9bb1c8">
+Partage une vidéo depuis ton appareil et découvre ton petit fil vidéo.
+</p>
+
+<label for="videoUpload">Ajouter une vidéo :</label>
+<input id="videoUpload" type="file" accept="video/*"
+style="display:block;margin:12px 0;max-width:100%;">
+
+<button onclick="addTokVideo()">＋ Publier ma vidéo</button>
+
+<div class="tok-feed" id="tokFeed"></div>
+
+</div>
+
+<!-- NOTES -->
+
+<div id="notesPanel" class="app-panel">
+
+<h2>📝 Mes Notes</h2>
+<p style="color:#9bb1c8">Tes idées sont enregistrées dans ce navigateur.</p>
+
+<textarea id="noteInput" class="note-input"
+placeholder="Écris une nouvelle note..."></textarea>
+
+<button onclick="saveNote()">💾 Enregistrer la note</button>
+
+<div id="notesList"></div>
+
+</div>
+
+<!-- MUSIC -->
+
+<div id="musicPanel" class="app-panel">
+
+<h2>🎵 Music</h2>
+<p style="color:#9bb1c8">
+Choisis un fichier audio enregistré sur ton appareil.
+</p>
+
+<input id="musicUpload" type="file" accept="audio/*"
+style="display:block;margin:15px 0;max-width:100%;">
+
+<div id="musicName" style="margin:12px 0">Aucun morceau sélectionné.</div>
+
+<audio id="musicPlayer" controls style="width:100%"></audio>
+
+</div>
+
+</section>
+
+<!-- ASSISTANT ZEN -->
+
+<section id="assistantView" class="page-view">
+
 <div id="welcome" class="welcome">
 <h1>Bonjour !</h1>
 <h2>Je suis ZEN 🤖</h2>
-<p>Je peux maintenant retenir les informations importantes !</p>
+<p>Je peux retenir les informations importantes !</p>
 </div>
 
 <div id="messages" class="messages"></div>
@@ -365,55 +695,51 @@ placeholder="Écris ou dicte un message à ZEN..."
 autocomplete="off">
 
 <div class="actions">
+
 <button id="sendButton" onclick="askAI()">Envoyer</button>
 
-<button class="mic-btn" id="micButton" onclick="toggleListening()">
-🎤 Parler
-</button>
+<button class="mic-btn" id="micButton" onclick="toggleListening()">🎤 Parler</button>
 
-<button class="voice-btn" onclick="speakLastAnswer()">
-🔊 Lire la réponse
-</button>
+<button class="voice-btn" onclick="speakLastAnswer()">🔊 Lire la réponse</button>
 
-<button class="stop-btn" onclick="stopVoice()">
-⏹ Arrêter la voix
-</button>
+<button class="stop-btn" onclick="stopVoice()">⏹ Arrêter</button>
 
-<button class="image-btn" id="imageButton" onclick="generateImage()">
-🎨 Créer une image
-</button>
+<button class="image-btn" id="imageButton" onclick="generateImage()">🎨 Créer une image</button>
+
 </div>
 
 <div id="status" class="status">ZEN est prêt à discuter.</div>
 
 </div>
+</section>
+
 </div>
 
-<div class="footer">
-TECH WATCH • ZEN V10 • MÉMOIRE INTELLIGENTE
-</div>
+<div class="footer">TECH WATCH • ZEN V11 • TON UNIVERS NUMÉRIQUE</div>
 
 </main>
 </div>
 
-<!-- FENÊTRE DE MÉMOIRE -->
+<!-- FENÊTRE MÉMOIRE -->
 
 <div class="memory-overlay" id="memoryOverlay">
-  <div class="memory-window">
-    <h2>🧠 La mémoire de ZEN</h2>
-    <p id="memoryCount">0 souvenir</p>
+<div class="memory-window">
 
-    <div id="memoryList"></div>
+<h2>🧠 La mémoire de ZEN</h2>
+<p id="memoryCount">0 souvenir</p>
 
-    <h3>Ajouter un souvenir</h3>
-    <input id="newMemory" placeholder="Exemple : Mon projet s'appelle TECH WATCH">
+<div id="memoryList"></div>
 
-    <div class="memory-actions">
-      <button onclick="addManualMemory()">＋ Ajouter</button>
-      <button class="clear-memory" onclick="clearMemory()">Tout effacer</button>
-      <button class="close-memory" onclick="closeMemory()">Fermer</button>
-    </div>
-  </div>
+<h3>Ajouter un souvenir</h3>
+<input id="newMemory" placeholder="Exemple : Mon projet s'appelle TECH WATCH">
+
+<div class="memory-actions">
+<button onclick="addManualMemory()">＋ Ajouter</button>
+<button class="clear-memory" onclick="clearMemory()">Tout effacer</button>
+<button class="close-memory" onclick="closeMemory()">Fermer</button>
+</div>
+
+</div>
 </div>
 
 <script src="https://js.puter.com/v2/"></script>
@@ -424,19 +750,17 @@ TECH WATCH • ZEN V10 • MÉMOIRE INTELLIGENTE
 
 function updateClock() {
   const now = new Date(Date.now() - 3600000);
-
   document.getElementById("clock").textContent =
     now.toLocaleTimeString("fr-FR");
-
   document.getElementById("date").textContent =
     now.toLocaleDateString("fr-FR");
 }
 
-setInterval(updateClock, 1000);
+setInterval(updateClock,1000);
 updateClock();
 
 
-// DONNÉES
+// DONNÉES EXISTANTES
 
 let projects = [];
 let conversations = [];
@@ -458,9 +782,9 @@ try {
 }
 
 function saveData() {
-  localStorage.setItem("zen_projects", JSON.stringify(projects));
-  localStorage.setItem("zen_chats", JSON.stringify(conversations));
-  localStorage.setItem("zen_memory", JSON.stringify(memory));
+  localStorage.setItem("zen_projects",JSON.stringify(projects));
+  localStorage.setItem("zen_chats",JSON.stringify(conversations));
+  localStorage.setItem("zen_memory",JSON.stringify(memory));
 }
 
 function currentChat() {
@@ -468,11 +792,51 @@ function currentChat() {
 }
 
 
-// MÉMOIRE INTELLIGENTE
+// NAVIGATION
+
+function showPage(page) {
+  document.querySelectorAll(".page-view").forEach(section => {
+    section.classList.remove("page-active");
+  });
+
+  document.querySelectorAll(".sidebar .menu-btn").forEach(button => {
+    button.classList.remove("nav-active");
+  });
+
+  const pages = {
+    home:"homeView",
+    assistant:"assistantView",
+    games:"gamesView",
+    apps:"appsView"
+  };
+
+  const navs = {
+    home:"homeNav",
+    assistant:"assistantNav",
+    games:"gamesNav",
+    apps:"appsNav"
+  };
+
+  document.getElementById(pages[page]).classList.add("page-active");
+  document.getElementById(navs[page]).classList.add("nav-active");
+
+  const titles = {
+    home:"Accueil TECH WATCH",
+    assistant:"Assistant ZEN",
+    games:"Jeux à tester",
+    apps:"Applications"
+  };
+
+  document.getElementById("chatTitle").textContent = titles[page];
+
+  if (page === "assistant") renderMessages();
+}
+
+
+// MÉMOIRE
 
 function remember(text) {
   const souvenir = text.trim();
-
   if (!souvenir) return false;
 
   const exists = memory.some(
@@ -484,21 +848,15 @@ function remember(text) {
   memory.push(souvenir);
   memory = memory.slice(-100);
   saveData();
-
   return true;
 }
 
 function forget(text) {
   const target = text.trim().toLowerCase();
-
   if (!target) return false;
 
   const oldLength = memory.length;
-
-  memory = memory.filter(
-    item => !item.toLowerCase().includes(target)
-  );
-
+  memory = memory.filter(item => !item.toLowerCase().includes(target));
   saveData();
 
   return memory.length !== oldLength;
@@ -520,12 +878,12 @@ function renderMemory() {
   list.innerHTML = "";
   count.textContent = memory.length + " souvenir(s) enregistré(s)";
 
-  if (memory.length === 0) {
+  if (!memory.length) {
     list.textContent = "ZEN n'a encore aucun souvenir.";
     return;
   }
 
-  memory.forEach((item, index) => {
+  memory.forEach((item,index) => {
     const row = document.createElement("div");
     row.className = "memory-item";
 
@@ -537,13 +895,12 @@ function renderMemory() {
     button.textContent = "🗑️";
 
     button.onclick = () => {
-      memory.splice(index, 1);
+      memory.splice(index,1);
       saveData();
       renderMemory();
     };
 
-    row.appendChild(span);
-    row.appendChild(button);
+    row.append(span,button);
     list.appendChild(row);
   });
 }
@@ -566,9 +923,7 @@ function addManualMemory() {
 }
 
 function clearMemory() {
-  if (!confirm("Veux-tu vraiment effacer tous les souvenirs de ZEN ?")) {
-    return;
-  }
+  if (!confirm("Veux-tu vraiment effacer tous les souvenirs ?")) return;
 
   memory = [];
   saveData();
@@ -583,26 +938,26 @@ function clearMemory() {
 
 function newChat() {
   const chat = {
-    id: Date.now().toString() + Math.random().toString(36).slice(2),
-    title: "Nouvelle discussion",
-    projectId: null,
-    messages: []
+    id:Date.now().toString()+Math.random().toString(36).slice(2),
+    title:"Nouvelle discussion",
+    projectId:null,
+    messages:[]
   };
 
   conversations.unshift(chat);
   activeChat = chat.id;
   saveData();
   renderAll();
+  showPage("assistant");
 }
 
 function createProject() {
   const name = prompt("Quel est le nom de ton projet ?");
-
   if (!name || !name.trim()) return;
 
   const project = {
-    id: Date.now().toString() + Math.random().toString(36).slice(2),
-    name: name.trim()
+    id:Date.now().toString()+Math.random().toString(36).slice(2),
+    name:name.trim()
   };
 
   projects.push(project);
@@ -611,7 +966,6 @@ function createProject() {
 
   newChat();
   currentChat().projectId = project.id;
-
   saveData();
   renderAll();
 }
@@ -628,6 +982,7 @@ function selectProject(id) {
 
   saveData();
   renderAll();
+  showPage("assistant");
 }
 
 function renderAll() {
@@ -647,15 +1002,13 @@ function renderAll() {
 
   conversations.forEach(chat => {
     const div = document.createElement("div");
-
-    div.className =
-      "chat-item" + (chat.id === activeChat ? " active" : "");
-
+    div.className = "chat-item" + (chat.id === activeChat ? " active" : "");
     div.textContent = "💬 " + chat.title;
 
     div.onclick = () => {
       activeChat = chat.id;
       renderAll();
+      showPage("assistant");
     };
 
     chatList.appendChild(div);
@@ -665,31 +1018,26 @@ function renderAll() {
 }
 
 
-// AFFICHAGE DES MESSAGES
+// MESSAGES
 
 function renderMessages() {
   const container = document.getElementById("messages");
   const welcome = document.getElementById("welcome");
-  const title = document.getElementById("chatTitle");
 
   container.innerHTML = "";
-
   const chat = currentChat();
 
   if (!chat) {
-    title.textContent = "ZEN";
     welcome.style.display = "block";
     return;
   }
 
-  title.textContent = chat.title;
   welcome.style.display = chat.messages.length ? "none" : "block";
 
   chat.messages.forEach(message => {
     const div = document.createElement("div");
-
-    div.className =
-      "message " + (message.role === "user" ? "user" : "zen");
+    div.className = "message " +
+      (message.role === "user" ? "user" : "zen");
 
     if (message.text) {
       const text = document.createElement("div");
@@ -708,11 +1056,11 @@ function renderMessages() {
       const tools = document.createElement("div");
       tools.className = "message-tools";
 
-      const speakButton = document.createElement("button");
-      speakButton.textContent = "🔊 Écouter cette réponse";
-      speakButton.onclick = () => speakText(message.text);
+      const button = document.createElement("button");
+      button.textContent = "🔊 Écouter cette réponse";
+      button.onclick = () => speakText(message.text);
 
-      tools.appendChild(speakButton);
+      tools.appendChild(button);
       div.appendChild(tools);
     }
 
@@ -722,10 +1070,7 @@ function renderMessages() {
   container.scrollTop = container.scrollHeight;
 }
 
-
-// AJOUTER UN MESSAGE
-
-function addMessage(role, text, image = null) {
+function addMessage(role,text,image=null) {
   let chat = currentChat();
 
   if (!chat) {
@@ -733,10 +1078,10 @@ function addMessage(role, text, image = null) {
     chat = currentChat();
   }
 
-  chat.messages.push({ role, text, image });
+  chat.messages.push({role,text,image});
 
   if (chat.title === "Nouvelle discussion" && role === "user") {
-    chat.title = text.slice(0, 35);
+    chat.title = text.slice(0,35);
   }
 
   saveData();
@@ -752,10 +1097,7 @@ async function askAI() {
   const status = document.getElementById("status");
 
   const question = input.value.trim();
-
   if (!question || button.disabled) return;
-
-  // COMMANDES DE MÉMOIRE
 
   const rememberCommand = question.match(
     /^(retiens que|souviens-toi que|mémorise que)\s+(.+)$/i
@@ -766,19 +1108,15 @@ async function askAI() {
   );
 
   if (rememberCommand) {
-    const saved = remember(rememberCommand[2]);
-
-    status.textContent = saved
-      ? "Souvenir enregistré dans la mémoire de ZEN."
+    status.textContent = remember(rememberCommand[2])
+      ? "Souvenir enregistré."
       : "Cette information est déjà mémorisée.";
   }
 
   if (forgetCommand) {
-    const removed = forget(forgetCommand[2]);
-
-    status.textContent = removed
-      ? "Souvenir supprimé de la mémoire de ZEN."
-      : "Aucun souvenir correspondant n'a été trouvé.";
+    status.textContent = forget(forgetCommand[2])
+      ? "Souvenir supprimé."
+      : "Aucun souvenir correspondant.";
   }
 
   let chat = currentChat();
@@ -791,12 +1129,11 @@ async function askAI() {
   const history = chat.messages
     .filter(m => m.text && !m.image)
     .map(m => ({
-      role: m.role === "user" ? "user" : "model",
-      text: m.text
+      role:m.role === "user" ? "user" : "model",
+      text:m.text
     }));
 
-  addMessage("user", question);
-
+  addMessage("user",question);
   input.value = "";
   button.disabled = true;
   button.textContent = "ZEN RÉFLÉCHIT...";
@@ -806,11 +1143,11 @@ async function askAI() {
     const response = await fetch(
       "https://tech-watch-api.onrender.com/api/ask",
       {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
           question,
-          history: history.slice(-24),
+          history:history.slice(-24),
           memory
         })
       }
@@ -822,15 +1159,13 @@ async function askAI() {
       throw new Error(data.error || "Erreur du serveur");
     }
 
-    if (!data.answer) {
-      throw new Error("ZEN n'a pas répondu.");
-    }
+    if (!data.answer) throw new Error("ZEN n'a pas répondu.");
 
-    addMessage("model", data.answer);
+    addMessage("model",data.answer);
 
     if (data.finishReason === "MAX_TOKENS") {
       status.textContent =
-        "Réponse terminée par la limite de longueur. Tu peux demander la suite.";
+        "Réponse terminée par la limite de longueur.";
     } else if (rememberCommand || forgetCommand) {
       status.textContent = "Mémoire de ZEN mise à jour.";
     } else {
@@ -838,7 +1173,7 @@ async function askAI() {
     }
 
   } catch(error) {
-    addMessage("model", "Connexion impossible : " + error.message);
+    addMessage("model","Connexion impossible : " + error.message);
     status.textContent = "Erreur de connexion.";
   } finally {
     button.disabled = false;
@@ -860,8 +1195,7 @@ function toggleListening() {
   const micButton = document.getElementById("micButton");
 
   if (!SpeechRecognition) {
-    status.textContent =
-      "La reconnaissance vocale n'est pas disponible dans ce navigateur.";
+    status.textContent = "Reconnaissance vocale non disponible.";
     return;
   }
 
@@ -878,13 +1212,12 @@ function toggleListening() {
   recognition.onstart = () => {
     listening = true;
     micButton.textContent = "🔴 Écoute en cours...";
-    status.textContent = "ZEN t'écoute. Parle maintenant.";
+    status.textContent = "ZEN t'écoute.";
   };
 
   recognition.onresult = event => {
-    const transcript = event.results[0][0].transcript;
-    document.getElementById("question").value = transcript;
-    status.textContent = "Message reconnu. Envoi en cours...";
+    document.getElementById("question").value =
+      event.results[0][0].transcript;
     askAI();
   };
 
@@ -910,19 +1243,18 @@ function toggleListening() {
 function speakText(text) {
   if (!("speechSynthesis" in window)) {
     document.getElementById("status").textContent =
-      "La lecture vocale n'est pas disponible.";
+      "Lecture vocale non disponible.";
     return;
   }
 
   window.speechSynthesis.cancel();
 
   const cleanText = text
-    .replace(/```[\s\S]*?```/g, " bloc de code omis ")
-    .replace(/[#*_`>]/g, "")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+    .replace(/```[\s\S]*?```/g," bloc de code omis ")
+    .replace(/[#*_`>]/g,"")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g,"$1");
 
   const utterance = new SpeechSynthesisUtterance(cleanText);
-
   utterance.lang = "fr-FR";
   utterance.rate = 1;
   utterance.pitch = 1;
@@ -939,7 +1271,7 @@ function speakText(text) {
 
   utterance.onerror = () => {
     document.getElementById("status").textContent =
-      "La lecture vocale a rencontré un problème.";
+      "Problème de lecture vocale.";
   };
 
   window.speechSynthesis.speak(utterance);
@@ -947,20 +1279,19 @@ function speakText(text) {
 
 function speakLastAnswer() {
   const chat = currentChat();
-
   if (!chat) return;
 
-  const lastAnswer = [...chat.messages]
+  const answer = [...chat.messages]
     .reverse()
     .find(m => m.role === "model" && m.text);
 
-  if (!lastAnswer) {
+  if (!answer) {
     document.getElementById("status").textContent =
-      "ZEN n'a pas encore donné de réponse.";
+      "ZEN n'a pas encore répondu.";
     return;
   }
 
-  speakText(lastAnswer.text);
+  speakText(answer.text);
 }
 
 function stopVoice() {
@@ -968,22 +1299,19 @@ function stopVoice() {
     window.speechSynthesis.cancel();
   }
 
-  if (recognition && listening) {
-    recognition.stop();
-  }
+  if (recognition && listening) recognition.stop();
 
   document.getElementById("status").textContent =
     "Lecture et écoute arrêtées.";
 }
 
 
-// GÉNÉRATION D'IMAGES
+// CRÉATION D'IMAGES
 
 async function generateImage() {
   const input = document.getElementById("question");
   const button = document.getElementById("imageButton");
   const status = document.getElementById("status");
-
   const prompt = input.value.trim();
 
   if (!prompt) {
@@ -993,14 +1321,9 @@ async function generateImage() {
 
   if (button.disabled) return;
 
-  let chat = currentChat();
+  if (!currentChat()) newChat();
 
-  if (!chat) {
-    newChat();
-    chat = currentChat();
-  }
-
-  addMessage("user", "🎨 Crée une image : " + prompt);
+  addMessage("user","🎨 Crée une image : " + prompt);
 
   input.value = "";
   button.disabled = true;
@@ -1009,7 +1332,6 @@ async function generateImage() {
 
   try {
     const result = await puter.ai.txt2img(prompt);
-
     let imageURL = "";
 
     if (result instanceof HTMLImageElement) {
@@ -1018,15 +1340,13 @@ async function generateImage() {
       imageURL = result;
     }
 
-    if (!imageURL) {
-      throw new Error("Image non reçue.");
-    }
+    if (!imageURL) throw new Error("Image non reçue.");
 
-    addMessage("model", "🎉 Voici ton image créée par ZEN :", imageURL);
+    addMessage("model","🎉 Voici ton image créée par ZEN :",imageURL);
     status.textContent = "Image créée avec succès !";
 
   } catch(error) {
-    addMessage("model", "Erreur de génération : " + error.message);
+    addMessage("model","Erreur de génération : " + error.message);
     status.textContent = "La génération a échoué.";
   } finally {
     button.disabled = false;
@@ -1035,20 +1355,309 @@ async function generateImage() {
 }
 
 
-// ENTRÉE POUR ENVOYER
+// JEUX
 
-document.getElementById("question")
-.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    askAI();
+let ticCells = ["","","","","","","","",""];
+let ticTurn = "X";
+let ticFinished = false;
+
+function playTic(index) {
+  if (ticCells[index] || ticFinished) return;
+
+  ticCells[index] = ticTurn;
+
+  const buttons = document.querySelectorAll("#ticBoard .game-cell");
+  buttons[index].textContent = ticTurn;
+
+  const wins = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  const winner = wins.find(line =>
+    line.every(i => ticCells[i] === ticTurn)
+  );
+
+  if (winner) {
+    document.getElementById("ticStatus").textContent =
+      "🎉 Le joueur " + ticTurn + " a gagné !";
+    ticFinished = true;
+    return;
   }
+
+  if (ticCells.every(cell => cell !== "")) {
+    document.getElementById("ticStatus").textContent = "Match nul !";
+    ticFinished = true;
+    return;
+  }
+
+  ticTurn = ticTurn === "X" ? "O" : "X";
+
+  document.getElementById("ticStatus").textContent =
+    "Au tour de " + ticTurn + ".";
+}
+
+function resetTic() {
+  ticCells = ["","","","","","","","",""];
+  ticTurn = "X";
+  ticFinished = false;
+
+  document.querySelectorAll("#ticBoard .game-cell")
+    .forEach(button => button.textContent = "");
+
+  document.getElementById("ticStatus").textContent = "Au tour de X.";
+}
+
+let secretNumber = Math.floor(Math.random()*20)+1;
+
+function checkGuess() {
+  const input = document.getElementById("guessInput");
+  const value = Number(input.value);
+  const status = document.getElementById("guessStatus");
+
+  if (!input.value || value < 1 || value > 20) {
+    status.textContent = "Entre un nombre entre 1 et 20.";
+    return;
+  }
+
+  if (value === secretNumber) {
+    status.textContent = "🎉 Bravo ! Tu as trouvé !";
+  } else if (value < secretNumber) {
+    status.textContent = "C'est plus grand !";
+  } else {
+    status.textContent = "C'est plus petit !";
+  }
+}
+
+function resetGuess() {
+  secretNumber = Math.floor(Math.random()*20)+1;
+  document.getElementById("guessInput").value = "";
+  document.getElementById("guessStatus").textContent =
+    "Nouveau nombre choisi !";
+}
+
+
+// APPLICATIONS
+
+function openApp(name) {
+  document.querySelectorAll(".app-panel").forEach(panel => {
+    panel.classList.remove("active-panel");
+  });
+
+  const panel = document.getElementById(name + "Panel");
+  if (panel) panel.classList.add("active-panel");
+
+  if (name === "toktok") renderTokVideos();
+  if (name === "notes") renderNotes();
+}
+
+
+// TOKTOK
+
+let tokVideos = [];
+
+try {
+  tokVideos = JSON.parse(localStorage.getItem("zen_toktok") || "[]");
+  if (!Array.isArray(tokVideos)) tokVideos = [];
+} catch(error) {
+  tokVideos = [];
+}
+
+function saveTokVideos() {
+  localStorage.setItem("zen_toktok",JSON.stringify(tokVideos));
+}
+
+function renderTokVideos() {
+  const feed = document.getElementById("tokFeed");
+  feed.innerHTML = "";
+
+  if (!tokVideos.length) {
+    feed.textContent =
+      "Aucune vidéo pour le moment. Ajoute ta première vidéo !";
+    return;
+  }
+
+  tokVideos.slice().reverse().forEach((video,index) => {
+    const post = document.createElement("div");
+    post.className = "tok-post";
+
+    const title = document.createElement("div");
+    title.textContent = video.title;
+    post.appendChild(title);
+
+    const player = document.createElement("video");
+    player.className = "tok-video";
+    player.src = video.url;
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = "metadata";
+    post.appendChild(player);
+
+    const actions = document.createElement("div");
+    actions.className = "tok-actions";
+
+    const like = document.createElement("button");
+    like.textContent = "❤️ J'aime (" + (video.likes || 0) + ")";
+    like.onclick = () => {
+      video.likes = (video.likes || 0) + 1;
+      saveTokVideos();
+      renderTokVideos();
+    };
+
+    actions.appendChild(like);
+    post.appendChild(actions);
+
+    const commentInput = document.createElement("input");
+    commentInput.className = "tok-comment";
+    commentInput.placeholder = "Écris un commentaire...";
+
+    const commentButton = document.createElement("button");
+    commentButton.textContent = "Commenter";
+    commentButton.onclick = () => {
+      const comment = commentInput.value.trim();
+      if (!comment) return;
+
+      video.comments = video.comments || [];
+      video.comments.push(comment);
+      saveTokVideos();
+      renderTokVideos();
+    };
+
+    post.append(commentInput,commentButton);
+
+    const comments = document.createElement("div");
+    comments.style.marginTop = "10px";
+
+    (video.comments || []).forEach(comment => {
+      const line = document.createElement("p");
+      line.textContent = "💬 " + comment;
+      comments.appendChild(line);
+    });
+
+    post.appendChild(comments);
+    feed.appendChild(post);
+  });
+}
+
+function addTokVideo() {
+  const input = document.getElementById("videoUpload");
+  const file = input.files[0];
+
+  if (!file) {
+    alert("Choisis d'abord une vidéo.");
+    return;
+  }
+
+  if (!file.type.startsWith("video/")) {
+    alert("Ce fichier n'est pas une vidéo.");
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+
+  tokVideos.push({
+    title:file.name,
+    url:url,
+    likes:0,
+    comments:[]
+  });
+
+  input.value = "";
+  renderTokVideos();
+
+  alert("Vidéo ajoutée à TokTok sur cet appareil !");
+}
+
+
+// NOTES
+
+let notes = [];
+
+try {
+  notes = JSON.parse(localStorage.getItem("zen_notes") || "[]");
+  if (!Array.isArray(notes)) notes = [];
+} catch(error) {
+  notes = [];
+}
+
+function saveNote() {
+  const input = document.getElementById("noteInput");
+  const text = input.value.trim();
+
+  if (!text) {
+    alert("Écris d'abord une note.");
+    return;
+  }
+
+  notes.unshift({
+    id:Date.now(),
+    text:text
+  });
+
+  localStorage.setItem("zen_notes",JSON.stringify(notes));
+  input.value = "";
+  renderNotes();
+}
+
+function renderNotes() {
+  const list = document.getElementById("notesList");
+  list.innerHTML = "";
+
+  notes.forEach(note => {
+    const item = document.createElement("div");
+    item.className = "note-item";
+
+    const text = document.createElement("p");
+    text.textContent = note.text;
+
+    const remove = document.createElement("button");
+    remove.className = "stop-btn";
+    remove.textContent = "Supprimer";
+
+    remove.onclick = () => {
+      notes = notes.filter(n => n.id !== note.id);
+      localStorage.setItem("zen_notes",JSON.stringify(notes));
+      renderNotes();
+    };
+
+    item.append(text,remove);
+    list.appendChild(item);
+  });
+
+  if (!notes.length) {
+    list.textContent = "Aucune note enregistrée.";
+  }
+}
+
+
+// MUSIC
+
+document.getElementById("musicUpload").addEventListener("change",function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("audio/")) {
+    alert("Choisis un fichier audio.");
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+  const player = document.getElementById("musicPlayer");
+
+  player.src = url;
+  document.getElementById("musicName").textContent =
+    "🎵 " + file.name;
 });
 
 
-// FERMER LA MÉMOIRE EN CLIQUANT À L'EXTÉRIEUR
+// CLAVIER
 
-document.getElementById("memoryOverlay")
-.addEventListener("click", function(event) {
+document.getElementById("question").addEventListener("keydown",function(event) {
+  if (event.key === "Enter") askAI();
+});
+
+document.getElementById("memoryOverlay").addEventListener("click",function(event) {
   if (event.target === this) closeMemory();
 });
 
@@ -1062,6 +1671,9 @@ if (conversations.length > 0) {
 }
 
 renderAll();
+showPage("home");
+renderNotes();
+renderTokVideos();
 
 </script>
 
