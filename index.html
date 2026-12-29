@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TECH WATCH - V12</title>
+<title>TECH WATCH - V13</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#091321;color:white}
@@ -69,7 +69,7 @@ input,textarea{font:inherit}
 .egg:disabled{opacity:1;background:#173c38}
 .app-card{min-height:180px}
 .app-icon{font-size:35px}
-.app-panel{display:none;background:#142638;border:1px solid #294866;border-radius:16px;padding:20px;margin-top:20px}
+.app-panel{display:none;background:#142638;border:1px solid #294866;border-radius:16px;padding:20px;margin-top:20px;scroll-margin-top:85px}
 .app-panel.active-panel{display:block}
 .tok-feed{max-width:500px;margin:15px auto}
 .tok-post{background:#203950;padding:13px;border-radius:14px;margin:15px 0}
@@ -90,6 +90,7 @@ input,textarea{font:inherit}
 .memory-actions button{flex:1}
 .small-note{color:#829bb5;font-size:12px;line-height:1.5}
 .app-link{display:inline-block;margin:8px 8px 0 0;text-decoration:none;color:white;background:#087fe5;padding:11px 14px;border-radius:10px;font-weight:bold}
+.youtube-frame{width:100%;height:350px;border:0;border-radius:14px;background:#000;margin-top:15px}
 @media(max-width:720px){
 .content{padding:13px}
 .topbar{padding:12px}
@@ -101,6 +102,7 @@ input,textarea{font:inherit}
 .history-panel h3{grid-column:1/-1}
 .game-board{grid-template-columns:repeat(3,62px)}
 .game-cell{height:62px}
+.youtube-frame{height:230px}
 }
 </style>
 </head>
@@ -136,7 +138,7 @@ input,textarea{font:inherit}
 <div class="home-grid">
 <div class="home-card"><h3>🤖 Assistant ZEN</h3><p>Pose tes questions, utilise la voix et crée des images.</p><button onclick="showPage('assistant')">Ouvrir ZEN</button></div>
 <div class="home-card"><h3>🎮 Jeux</h3><p>Morpion contre ZEN ou un ami, Steal an Egg et devine le nombre.</p><button onclick="showPage('games')">Jouer</button></div>
-<div class="home-card"><h3>📱 Applications</h3><p>TokTok, Notes, Music, DINA BLOX et DINA STUDIO.</p><button onclick="showPage('apps')">Explorer</button></div>
+<div class="home-card"><h3>📱 Applications</h3><p>TokTok, Notes, Music, MyTube, DINA BLOX et DINA STUDIO.</p><button onclick="showPage('apps')">Explorer</button></div>
 <div class="home-card"><h3>🧠 Mémoire</h3><p>Retrouve les souvenirs enregistrés par ZEN.</p><button onclick="openMemory()">Voir la mémoire</button></div>
 </div>
 </section>
@@ -224,16 +226,17 @@ input,textarea{font:inherit}
 <h1>📱 Applications</h1>
 <p class="small-note">Tes applications dans TECH WATCH.</p>
 <div class="apps-grid">
-<div class="app-card"><div class="app-icon">🎬</div><h3>TokTok</h3><p>Regarde des vidéos de démonstration et ajoute tes propres vidéos.</p><button onclick="openApp('toktok')">Ouvrir TokTok</button></div>
+<div class="app-card"><div class="app-icon">🎬</div><h3>TokTok</h3><p>Regarde des vidéos et ajoute tes propres vidéos.</p><button onclick="openApp('toktok')">Ouvrir TokTok</button></div>
 <div class="app-card"><div class="app-icon">📝</div><h3>Notes</h3><p>Écris et conserve tes idées.</p><button onclick="openApp('notes')">Ouvrir Notes</button></div>
 <div class="app-card"><div class="app-icon">🎵</div><h3>Music</h3><p>Écoute tes fichiers audio.</p><button onclick="openApp('music')">Ouvrir Music</button></div>
+<div class="app-card"><div class="app-icon">▶️</div><h3>MyTube</h3><p>Recherche et regarde de vraies vidéos YouTube.</p><button onclick="openApp('mytube')">Ouvrir MyTube</button></div>
 <div class="app-card"><div class="app-icon">🎮</div><h3>DINA BLOX</h3><p>Accède au site officiel de Roblox et à ses jeux.</p><a class="app-link" href="https://www.roblox.com/" target="_blank" rel="noopener">Ouvrir Roblox ↗</a></div>
 <div class="app-card"><div class="app-icon">🛠️</div><h3>DINA STUDIO</h3><p>Accède à Roblox Studio pour créer tes propres jeux.</p><a class="app-link" href="https://create.roblox.com/" target="_blank" rel="noopener">Ouvrir Creator Hub ↗</a></div>
 </div>
 
 <div id="toktokPanel" class="app-panel">
 <h2>🎬 TokTok</h2>
-<p class="small-note">Voici des vidéos de démonstration accessibles sur Internet. Tu peux aussi ajouter une vidéo depuis ton appareil (elle sera disponible pendant cette session).</p>
+<p class="small-note">Regarde les vidéos ou ajoute une vidéo depuis ton appareil. Les vidéos personnelles restent disponibles pendant cette session.</p>
 <label for="videoUpload">Ajouter ta vidéo :</label>
 <input id="videoUpload" type="file" accept="video/*" style="display:block;margin:12px 0;max-width:100%">
 <button onclick="addTokVideo()">＋ Publier ma vidéo</button>
@@ -255,9 +258,29 @@ input,textarea{font:inherit}
 <div id="musicName">Aucun morceau sélectionné.</div>
 <audio id="musicPlayer" controls style="width:100%;margin-top:12px"></audio>
 </div>
+
+<div id="mytubePanel" class="app-panel">
+<h2>▶️ MyTube</h2>
+<p class="small-note">Recherche des vidéos sur YouTube ou colle le lien d'une vidéo pour la regarder ici.</p>
+<div class="section-row">
+<input id="youtubeSearch" placeholder="Rechercher une vidéo YouTube...">
+<button onclick="searchYouTube()">🔎 Rechercher</button>
+</div>
+<div class="section-row">
+<input id="youtubeUrl" placeholder="Colle le lien d'une vidéo YouTube...">
+<button onclick="playYouTube()">▶️ Lire</button>
+</div>
+<div id="youtubePlayerBox" style="display:none">
+<iframe id="youtubePlayer" class="youtube-frame"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+allowfullscreen title="Lecteur MyTube"></iframe>
+</div>
+<p class="small-note">Certaines vidéos peuvent refuser la lecture intégrée. Dans ce cas, ouvre-les directement sur YouTube.</p>
+</div>
 </section>
 </div>
-<div class="footer">TECH WATCH • V12 • TON UNIVERS NUMÉRIQUE</div>
+
+<div class="footer">TECH WATCH • V13 • TON UNIVERS NUMÉRIQUE</div>
 </div>
 
 <div class="memory-overlay" id="memoryOverlay">
@@ -283,50 +306,73 @@ function updateClock(){
  document.getElementById("clock").textContent=now.toLocaleTimeString("fr-FR");
  document.getElementById("date").textContent=now.toLocaleDateString("fr-FR");
 }
-setInterval(updateClock,1000);updateClock();
+setInterval(updateClock,1000);
+updateClock();
 
 // DONNEES
 let projects=[],conversations=[],activeChat=null,memory=[],notes=[],tokVideos=[];
+
 function loadArray(key){
- try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}
- catch(e){return []}
+ try{
+  const v=JSON.parse(localStorage.getItem(key)||"[]");
+  return Array.isArray(v)?v:[];
+ }catch(e){return []}
 }
+
 projects=loadArray("zen_projects");
 conversations=loadArray("zen_chats");
 memory=loadArray("zen_memory");
 notes=loadArray("zen_notes");
-tokVideos=loadArray("zen_toktok");
+tokVideos=[];
 
 function saveData(){
  localStorage.setItem("zen_projects",JSON.stringify(projects));
  localStorage.setItem("zen_chats",JSON.stringify(conversations));
  localStorage.setItem("zen_memory",JSON.stringify(memory));
 }
+
 function currentChat(){return conversations.find(c=>c.id===activeChat)}
 
 function showPage(page){
  document.querySelectorAll(".page-view").forEach(s=>s.classList.remove("page-active"));
- document.getElementById(({home:"homeView",assistant:"assistantView",games:"gamesView",apps:"appsView"})[page]).classList.add("page-active");
+ const view=document.getElementById(({home:"homeView",assistant:"assistantView",games:"gamesView",apps:"appsView"})[page]);
+ if(!view)return;
+ view.classList.add("page-active");
+
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("nav-active"));
- document.getElementById(({home:"homeNav",assistant:"assistantNav",games:"gamesNav",apps:"appsNav"})[page]).classList.add("nav-active");
+ const nav=document.getElementById(({home:"homeNav",assistant:"assistantNav",games:"gamesNav",apps:"appsNav"})[page]);
+ if(nav)nav.classList.add("nav-active");
+
  if(page==="assistant")renderMessages();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 // MEMOIRE
 function remember(text){
  text=text.trim();
  if(!text||memory.some(x=>x.toLowerCase()===text.toLowerCase()))return false;
- memory.push(text);memory=memory.slice(-100);saveData();return true;
+ memory.push(text);
+ memory=memory.slice(-100);
+ saveData();
+ return true;
 }
+
 function forget(text){
  const old=memory.length;
  memory=memory.filter(x=>!x.toLowerCase().includes(text.trim().toLowerCase()));
- saveData();return old!==memory.length;
+ saveData();
+ return old!==memory.length;
 }
-function openMemory(){renderMemory();document.getElementById("memoryOverlay").style.display="flex"}
+
+function openMemory(){
+ renderMemory();
+ document.getElementById("memoryOverlay").style.display="flex";
+}
 function closeMemory(){document.getElementById("memoryOverlay").style.display="none"}
+
 function renderMemory(){
- const list=document.getElementById("memoryList");list.innerHTML="";
+ const list=document.getElementById("memoryList");
+ list.innerHTML="";
  document.getElementById("memoryCount").textContent=memory.length+" souvenir(s) enregistré(s)";
  if(!memory.length){list.textContent="ZEN n'a encore aucun souvenir.";return}
  memory.forEach((item,i)=>{
@@ -337,32 +383,47 @@ function renderMemory(){
   row.append(span,b);list.append(row);
  });
 }
+
 function addManualMemory(){
  const input=document.getElementById("newMemory");
- if(remember(input.value)){input.value="";renderMemory();document.getElementById("status").textContent="Nouveau souvenir enregistré !"}
+ if(remember(input.value)){
+  input.value="";
+  renderMemory();
+  document.getElementById("status").textContent="Nouveau souvenir enregistré !";
+ }
 }
+
 function clearMemory(){
  if(!confirm("Effacer tous les souvenirs ?"))return;
- memory=[];saveData();renderMemory();document.getElementById("status").textContent="Mémoire effacée.";
+ memory=[];saveData();renderMemory();
+ document.getElementById("status").textContent="Mémoire effacée.";
 }
 
 // DISCUSSIONS / PROJETS
 function newChat(){
  const c={id:Date.now().toString()+Math.random().toString(36).slice(2),title:"Nouvelle discussion",projectId:null,messages:[]};
- conversations.unshift(c);activeChat=c.id;saveData();renderAll();showPage("assistant");
+ conversations.unshift(c);
+ activeChat=c.id;
+ saveData();renderAll();showPage("assistant");
 }
+
 function createProject(){
  const name=prompt("Quel est le nom de ton projet ?");
  if(!name||!name.trim())return;
  const p={id:Date.now().toString()+Math.random().toString(36).slice(2),name:name.trim()};
- projects.push(p);newChat();currentChat().projectId=p.id;saveData();renderAll();
+ projects.push(p);
+ newChat();
+ currentChat().projectId=p.id;
+ saveData();renderAll();
 }
+
 function selectProject(id){
  let c=conversations.find(x=>x.projectId===id);
  if(c)activeChat=c.id;
  else{newChat();currentChat().projectId=id}
  saveData();renderAll();showPage("assistant");
 }
+
 function renderAll(){
  const pl=document.getElementById("projectList"),cl=document.getElementById("chatList");
  pl.innerHTML="";cl.innerHTML="";
@@ -378,6 +439,7 @@ function renderAll(){
  });
  renderMessages();
 }
+
 function renderMessages(){
  const box=document.getElementById("messages"),welcome=document.getElementById("welcome");
  if(!box)return;
@@ -398,8 +460,10 @@ function renderMessages(){
  });
  box.scrollTop=box.scrollHeight;
 }
+
 function addMessage(role,text,image=null){
- let c=currentChat();if(!c){newChat();c=currentChat()}
+ let c=currentChat();
+ if(!c){newChat();c=currentChat()}
  c.messages.push({role,text,image});
  if(c.title==="Nouvelle discussion"&&role==="user")c.title=text.slice(0,35);
  saveData();renderAll();
@@ -407,17 +471,31 @@ function addMessage(role,text,image=null){
 
 // ZEN
 async function askAI(){
- const input=document.getElementById("question"),button=document.getElementById("sendButton"),status=document.getElementById("status"),question=input.value.trim();
+ const input=document.getElementById("question");
+ const button=document.getElementById("sendButton");
+ const status=document.getElementById("status");
+ const question=input.value.trim();
  if(!question||button.disabled)return;
+
  const rc=question.match(/^(retiens que|souviens-toi que|mémorise que)\s+(.+)$/i);
  const fc=question.match(/^(oublie que|oublie|efface de ta mémoire)\s+(.+)$/i);
- if(rc)remember(rc[2]);if(fc)forget(fc[2]);
- let chat=currentChat();if(!chat){newChat();chat=currentChat()}
+ if(rc)remember(rc[2]);
+ if(fc)forget(fc[2]);
+
+ let chat=currentChat();
+ if(!chat){newChat();chat=currentChat()}
  const history=chat.messages.filter(m=>m.text&&!m.image).map(m=>({role:m.role==="user"?"user":"model",text:m.text}));
- addMessage("user",question);input.value="";button.disabled=true;button.textContent="ZEN RÉFLÉCHIT...";status.textContent="ZEN prépare sa réponse...";
+
+ addMessage("user",question);
+ input.value="";
+ button.disabled=true;
+ button.textContent="ZEN RÉFLÉCHIT...";
+ status.textContent="ZEN prépare sa réponse...";
+
  try{
   const response=await fetch("https://tech-watch-api.onrender.com/api/ask",{
-   method:"POST",headers:{"Content-Type":"application/json"},
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
    body:JSON.stringify({question,history:history.slice(-24),memory})
   });
   const data=await response.json();
@@ -426,88 +504,127 @@ async function askAI(){
   addMessage("model",data.answer);
   status.textContent=(rc||fc)?"Mémoire de ZEN mise à jour.":"ZEN est prêt.";
  }catch(e){
-  addMessage("model","Connexion impossible : "+e.message);status.textContent="Erreur de connexion.";
- }finally{button.disabled=false;button.textContent="Envoyer"}
+  addMessage("model","Connexion impossible : "+e.message);
+  status.textContent="Erreur de connexion.";
+ }finally{
+  button.disabled=false;
+  button.textContent="Envoyer";
+ }
 }
 
 // MICRO / VOIX
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 let recognition=null,listening=false;
+
 function toggleListening(){
  const status=document.getElementById("status"),mic=document.getElementById("micButton");
  if(!SpeechRecognition){status.textContent="Reconnaissance vocale non disponible dans ce navigateur.";return}
  if(listening){recognition.stop();return}
- recognition=new SpeechRecognition();recognition.lang="fr-FR";recognition.continuous=false;recognition.interimResults=false;
+ recognition=new SpeechRecognition();
+ recognition.lang="fr-FR";
+ recognition.continuous=false;
+ recognition.interimResults=false;
  recognition.onstart=()=>{listening=true;mic.textContent="🔴 Écoute...";status.textContent="ZEN t'écoute."};
  recognition.onresult=e=>{document.getElementById("question").value=e.results[0][0].transcript;askAI()};
  recognition.onerror=e=>status.textContent="Problème de microphone : "+e.error;
  recognition.onend=()=>{listening=false;mic.textContent="🎤 Parler"};
  try{recognition.start()}catch(e){status.textContent="Impossible de démarrer le microphone."}
 }
+
 function speakText(text){
  if(!("speechSynthesis"in window))return;
  window.speechSynthesis.cancel();
  const clean=text.replace(/```[\s\S]*?```/g," bloc de code omis ").replace(/[#*_`>]/g,"").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1");
- const u=new SpeechSynthesisUtterance(clean);u.lang="fr-FR";u.rate=1;
+ const u=new SpeechSynthesisUtterance(clean);
+ u.lang="fr-FR";u.rate=1;
  u.onstart=()=>document.getElementById("status").textContent="ZEN est en train de parler...";
  u.onend=()=>document.getElementById("status").textContent="ZEN a terminé de parler.";
  window.speechSynthesis.speak(u);
 }
+
 function speakLastAnswer(){
  const c=currentChat();if(!c)return;
  const m=[...c.messages].reverse().find(x=>x.role==="model"&&x.text);
- if(m)speakText(m.text);else document.getElementById("status").textContent="ZEN n'a pas encore répondu.";
+ if(m)speakText(m.text);
+ else document.getElementById("status").textContent="ZEN n'a pas encore répondu.";
 }
+
 function stopVoice(){
  if("speechSynthesis"in window)window.speechSynthesis.cancel();
  if(recognition&&listening)recognition.stop();
  document.getElementById("status").textContent="Lecture et écoute arrêtées.";
 }
+
 async function generateImage(){
- const input=document.getElementById("question"),button=document.getElementById("imageButton"),status=document.getElementById("status"),prompt=input.value.trim();
+ const input=document.getElementById("question");
+ const button=document.getElementById("imageButton");
+ const status=document.getElementById("status");
+ const prompt=input.value.trim();
  if(!prompt){status.textContent="Décris d'abord l'image à créer.";return}
  if(button.disabled)return;
  if(!currentChat())newChat();
- addMessage("user","🎨 Crée une image : "+prompt);input.value="";
- button.disabled=true;button.textContent="GÉNÉRATION...";status.textContent="ZEN crée ton image...";
+ addMessage("user","🎨 Crée une image : "+prompt);
+ input.value="";
+ button.disabled=true;
+ button.textContent="GÉNÉRATION...";
+ status.textContent="ZEN crée ton image...";
  try{
-  const result=await puter.ai.txt2img(prompt);let url="";
-  if(result instanceof HTMLImageElement)url=result.src;else if(typeof result==="string")url=result;
+  const result=await puter.ai.txt2img(prompt);
+  let url="";
+  if(result instanceof HTMLImageElement)url=result.src;
+  else if(typeof result==="string")url=result;
   if(!url)throw new Error("Image non reçue.");
-  addMessage("model","🎉 Voici ton image créée par ZEN :",url);status.textContent="Image créée avec succès !";
- }catch(e){addMessage("model","Erreur de génération : "+e.message);status.textContent="La génération a échoué."}
- finally{button.disabled=false;button.textContent="🎨 Créer une image"}
+  addMessage("model","🎉 Voici ton image créée par ZEN :",url);
+  status.textContent="Image créée avec succès !";
+ }catch(e){
+  addMessage("model","Erreur de génération : "+e.message);
+  status.textContent="La génération a échoué.";
+ }finally{
+  button.disabled=false;
+  button.textContent="🎨 Créer une image";
+ }
 }
 
-// MORPION : ZEN OU AMI
+// MORPION
 let ticCells=["","","","","","","","",""],ticTurn="X",ticFinished=false,ticMode="zen";
 const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
 function ticWinner(board){
  for(const line of wins)if(board[line[0]]&&board[line[0]]===board[line[1]]&&board[line[1]]===board[line[2]])return board[line[0]];
  return board.every(Boolean)?"draw":null;
 }
+
 function setTicMode(mode){
  ticMode=mode;
  document.getElementById("ticZenMode").classList.toggle("selected",mode==="zen");
  document.getElementById("ticFriendMode").classList.toggle("selected",mode==="friend");
  resetTic();
 }
-function drawTic(){document.querySelectorAll("#ticBoard .game-cell").forEach((b,i)=>b.textContent=ticCells[i])}
+
+function drawTic(){
+ document.querySelectorAll("#ticBoard .game-cell").forEach((b,i)=>b.textContent=ticCells[i]);
+}
+
 function playTic(i){
  if(ticFinished||ticCells[i])return;
  ticCells[i]=ticTurn;
  const result=ticWinner(ticCells);
  if(result){endTic(result);return}
- ticTurn=ticTurn==="X"?"O":"X";drawTic();
+ ticTurn=ticTurn==="X"?"O":"X";
+ drawTic();
  if(ticMode==="zen"&&ticTurn==="O"){
   document.getElementById("ticStatus").textContent="ZEN réfléchit...";
   setTimeout(zenTicMove,350);
- }else document.getElementById("ticStatus").textContent="Au tour de "+ticTurn+".";
+ }else{
+  document.getElementById("ticStatus").textContent="Au tour de "+ticTurn+".";
+ }
 }
+
 function endTic(result){
  ticFinished=true;drawTic();
  document.getElementById("ticStatus").textContent=result==="draw"?"🤝 Match nul !":"🏆 "+(result==="X"?"Le joueur X":"Le joueur O")+" gagne !";
 }
+
 function minimax(board,player){
  const result=ticWinner(board);
  if(result==="O")return{score:10};
@@ -515,37 +632,53 @@ function minimax(board,player){
  if(result==="draw")return{score:0};
  let moves=[];
  for(let i=0;i<9;i++)if(!board[i]){
-  board[i]=player;const r=minimax(board,player==="O"?"X":"O");
-  moves.push({index:i,score:r.score});board[i]="";
+  board[i]=player;
+  const r=minimax(board,player==="O"?"X":"O");
+  moves.push({index:i,score:r.score});
+  board[i]="";
  }
  if(player==="O")return moves.reduce((a,b)=>b.score>a.score?b:a);
  return moves.reduce((a,b)=>b.score<a.score?b:a);
 }
+
 function zenTicMove(){
  if(ticFinished||ticMode!=="zen")return;
  const move=minimax(ticCells.slice(),"O");
  if(!move||ticCells[move.index])return;
- ticCells[move.index]="O";const result=ticWinner(ticCells);
+ ticCells[move.index]="O";
+ const result=ticWinner(ticCells);
  if(result){endTic(result);return}
- ticTurn="X";drawTic();document.getElementById("ticStatus").textContent="À toi de jouer avec X !";
+ ticTurn="X";drawTic();
+ document.getElementById("ticStatus").textContent="À toi de jouer avec X !";
 }
+
 function resetTic(){
- ticCells=["","","","","","","","",""];ticTurn="X";ticFinished=false;drawTic();
+ ticCells=["","","","","","","","",""];
+ ticTurn="X";ticFinished=false;drawTic();
  document.getElementById("ticStatus").textContent=ticMode==="zen"?"À toi de jouer avec X contre ZEN !":"Au tour du joueur X.";
 }
 
 // MINI STEAL AN EGG
 let eggScore=0,eggValues=[];
+
 function resetEggs(){
  eggValues=Array.from({length:12},()=>Math.random()<.25?0:1);
  document.getElementById("eggScore").textContent=eggScore;
- const grid=document.getElementById("eggGrid");grid.innerHTML="";
- eggValues.forEach((hasEgg)=>{
-  const b=document.createElement("button");b.className="egg";b.textContent="🌿";b.title="Chercher";
+ const grid=document.getElementById("eggGrid");
+ grid.innerHTML="";
+ eggValues.forEach(hasEgg=>{
+  const b=document.createElement("button");
+  b.className="egg";b.textContent="🌿";b.title="Chercher";
   b.onclick=()=>{
-   if(b.disabled)return;b.disabled=true;
-   if(hasEgg){b.textContent="🥚";eggScore++;document.getElementById("eggStatus").textContent="Bien joué ! Tu as trouvé un œuf !"}
-   else{b.textContent="🍃";document.getElementById("eggStatus").textContent="Pas d'œuf ici. Continue à chercher !"}
+   if(b.disabled)return;
+   b.disabled=true;
+   if(hasEgg){
+    b.textContent="🥚";eggScore++;
+    document.getElementById("eggStatus").textContent="Bien joué ! Tu as trouvé un œuf !";
+   }else{
+    b.textContent="🍃";
+    document.getElementById("eggStatus").textContent="Pas d'œuf ici. Continue à chercher !";
+   }
    document.getElementById("eggScore").textContent=eggScore;
    if([...grid.children].every(x=>x.disabled))document.getElementById("eggStatus").textContent+=" Terrain terminé ! Clique sur Nouveau terrain.";
   };
@@ -556,76 +689,133 @@ function resetEggs(){
 
 // DEVINE LE NOMBRE
 let secretNumber=Math.floor(Math.random()*20)+1;
+
 function checkGuess(){
- const input=document.getElementById("guessInput"),v=Number(input.value),s=document.getElementById("guessStatus");
+ const input=document.getElementById("guessInput");
+ const v=Number(input.value);
+ const s=document.getElementById("guessStatus");
  if(!input.value||v<1||v>20){s.textContent="Entre un nombre entre 1 et 20.";return}
  if(v===secretNumber)s.textContent="🎉 Bravo ! Tu as trouvé !";
  else s.textContent=v<secretNumber?"C'est plus grand !":"C'est plus petit !";
 }
+
 function resetGuess(){
  secretNumber=Math.floor(Math.random()*20)+1;
  document.getElementById("guessInput").value="";
  document.getElementById("guessStatus").textContent="Nouveau nombre choisi !";
 }
 
-// APPLICATIONS
+// APPLICATIONS : OUVERTURE DES PANNEAUX
 function openApp(name){
+ const panel=document.getElementById(name+"Panel");
+ if(!panel){
+  alert("Cette application est introuvable.");
+  return;
+ }
+
  document.querySelectorAll(".app-panel").forEach(p=>p.classList.remove("active-panel"));
- const p=document.getElementById(name+"Panel");if(p)p.classList.add("active-panel");
- if(name==="toktok")renderTokVideos();if(name==="notes")renderNotes();
+ panel.classList.add("active-panel");
+
+ if(name==="toktok")renderTokVideos();
+ if(name==="notes")renderNotes();
+
+ setTimeout(()=>{
+  panel.scrollIntoView({behavior:"smooth",block:"start"});
+ },100);
 }
+
+// TOKTOK
 const demoVideos=[
  {title:"🌸 Une fleur en mouvement",url:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",likes:0,comments:[],demo:true},
  {title:"🐘 Vidéo de démonstration",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",likes:0,comments:[],demo:true},
  {title:"🐰 Big Buck Bunny - extrait",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",likes:0,comments:[],demo:true}
 ];
+
 function renderTokVideos(){
- const feed=document.getElementById("tokFeed");feed.innerHTML="";
+ const feed=document.getElementById("tokFeed");
+ feed.innerHTML="";
  [...demoVideos,...tokVideos].forEach(v=>{
   const post=document.createElement("div");post.className="tok-post";
   const title=document.createElement("h3");title.textContent=v.title;post.append(title);
-  const video=document.createElement("video");video.className="tok-video";video.src=v.url;video.controls=true;video.playsInline=true;video.preload="metadata";post.append(video);
+
+  const video=document.createElement("video");
+  video.className="tok-video";
+  video.src=v.url;
+  video.controls=true;
+  video.playsInline=true;
+  video.preload="metadata";
+  post.append(video);
+
   const actions=document.createElement("div");actions.className="tok-actions";
-  const like=document.createElement("button");like.textContent="❤️ J'aime ("+(v.likes||0)+")";
-  like.onclick=()=>{v.likes=(v.likes||0)+1;if(!v.demo)saveTokVideos();like.textContent="❤️ J'aime ("+v.likes+")"};
+  const like=document.createElement("button");
+  like.textContent="❤️ J'aime ("+(v.likes||0)+")";
+  like.onclick=()=>{
+   v.likes=(v.likes||0)+1;
+   like.textContent="❤️ J'aime ("+v.likes+")";
+  };
   actions.append(like);post.append(actions);
-  const input=document.createElement("input");input.className="tok-comment";input.placeholder="Écris un commentaire...";
-  const cb=document.createElement("button");cb.textContent="Commenter";
+
+  const input=document.createElement("input");
+  input.className="tok-comment";
+  input.placeholder="Écris un commentaire...";
+  const cb=document.createElement("button");
+  cb.textContent="Commenter";
   cb.onclick=()=>{
-   const value=input.value.trim();if(!value)return;
-   v.comments=v.comments||[];v.comments.push(value);if(!v.demo)saveTokVideos();
-   const line=document.createElement("p");line.textContent="💬 "+value;post.append(line);input.value="";
+   const value=input.value.trim();
+   if(!value)return;
+   v.comments=v.comments||[];
+   v.comments.push(value);
+   const line=document.createElement("p");
+   line.textContent="💬 "+value;
+   post.append(line);
+   input.value="";
   };
   post.append(input,cb);
-  (v.comments||[]).forEach(c=>{const line=document.createElement("p");line.textContent="💬 "+c;post.append(line)});
+
+  (v.comments||[]).forEach(c=>{
+   const line=document.createElement("p");
+   line.textContent="💬 "+c;
+   post.append(line);
+  });
   feed.append(post);
  });
 }
-function saveTokVideos(){localStorage.setItem("zen_toktok",JSON.stringify(tokVideos))}
+
 function addTokVideo(){
- const input=document.getElementById("videoUpload"),file=input.files[0];
+ const input=document.getElementById("videoUpload");
+ const file=input.files[0];
  if(!file){alert("Choisis d'abord une vidéo.");return}
  if(!file.type.startsWith("video/")){alert("Ce fichier n'est pas une vidéo.");return}
  const url=URL.createObjectURL(file);
  tokVideos.push({title:file.name,url,likes:0,comments:[],local:true});
- input.value="";renderTokVideos();
+ input.value="";
+ renderTokVideos();
  alert("Vidéo ajoutée ! Elle restera disponible pendant cette session du navigateur.");
 }
 
 // NOTES
 function saveNote(){
- const input=document.getElementById("noteInput"),text=input.value.trim();
+ const input=document.getElementById("noteInput");
+ const text=input.value.trim();
  if(!text){alert("Écris d'abord une note.");return}
  notes.unshift({id:Date.now(),text});
- localStorage.setItem("zen_notes",JSON.stringify(notes));input.value="";renderNotes();
+ localStorage.setItem("zen_notes",JSON.stringify(notes));
+ input.value="";
+ renderNotes();
 }
+
 function renderNotes(){
- const list=document.getElementById("notesList");list.innerHTML="";
+ const list=document.getElementById("notesList");
+ list.innerHTML="";
  notes.forEach(n=>{
   const item=document.createElement("div");item.className="note-item";
   const p=document.createElement("p");p.textContent=n.text;
   const b=document.createElement("button");b.className="stop-btn";b.textContent="Supprimer";
-  b.onclick=()=>{notes=notes.filter(x=>x.id!==n.id);localStorage.setItem("zen_notes",JSON.stringify(notes));renderNotes()};
+  b.onclick=()=>{
+   notes=notes.filter(x=>x.id!==n.id);
+   localStorage.setItem("zen_notes",JSON.stringify(notes));
+   renderNotes();
+  };
   item.append(p,b);list.append(item);
  });
  if(!notes.length)list.textContent="Aucune note enregistrée.";
@@ -633,27 +823,90 @@ function renderNotes(){
 
 // MUSIC
 document.getElementById("musicUpload").addEventListener("change",function(){
- const file=this.files[0];if(!file)return;
+ const file=this.files[0];
+ if(!file)return;
  if(!file.type.startsWith("audio/")){alert("Choisis un fichier audio.");return}
  const player=document.getElementById("musicPlayer");
  if(player.dataset.url)URL.revokeObjectURL(player.dataset.url);
- const url=URL.createObjectURL(file);player.dataset.url=url;player.src=url;
+ const url=URL.createObjectURL(file);
+ player.dataset.url=url;
+ player.src=url;
  document.getElementById("musicName").textContent="🎵 "+file.name;
 });
 
+// MYTUBE : RECHERCHE ET LECTURE YOUTUBE
+function getYouTubeId(value){
+ const text=value.trim();
+ const patterns=[
+  /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+  /youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})/,
+  /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
+  /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/
+ ];
+ for(const pattern of patterns){
+  const match=text.match(pattern);
+  if(match)return match[1];
+ }
+ if(/^[a-zA-Z0-9_-]{11}$/.test(text))return text;
+ return null;
+}
+
+function playYouTube(){
+ const input=document.getElementById("youtubeUrl");
+ const id=getYouTubeId(input.value);
+ if(!id){
+  alert("Colle un lien YouTube valide.");
+  return;
+ }
+ document.getElementById("youtubePlayer").src=
+  "https://www.youtube-nocookie.com/embed/"+id;
+ document.getElementById("youtubePlayerBox").style.display="block";
+}
+
+function searchYouTube(){
+ const input=document.getElementById("youtubeSearch");
+ const query=input.value.trim();
+ if(!query){
+  alert("Écris le nom d'une vidéo à rechercher.");
+  return;
+ }
+ window.open(
+  "https://www.youtube.com/results?search_query="+encodeURIComponent(query),
+  "_blank",
+  "noopener"
+ );
+}
+
 // CLAVIER / FENETRE
-document.getElementById("question").addEventListener("keydown",e=>{if(e.key==="Enter")askAI()});
-document.getElementById("memoryOverlay").addEventListener("click",function(e){if(e.target===this)closeMemory()});
+document.getElementById("question").addEventListener("keydown",e=>{
+ if(e.key==="Enter")askAI();
+});
+
+document.getElementById("youtubeUrl").addEventListener("keydown",e=>{
+ if(e.key==="Enter")playYouTube();
+});
+
+document.getElementById("youtubeSearch").addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchYouTube();
+});
+
+document.getElementById("memoryOverlay").addEventListener("click",function(e){
+ if(e.target===this)closeMemory();
+});
 
 // DEMARRAGE
 if(conversations.length)activeChat=conversations[0].id;
 else{
  const c={id:Date.now().toString(),title:"Nouvelle discussion",projectId:null,messages:[]};
- conversations.unshift(c);activeChat=c.id;saveData();
+ conversations.unshift(c);
+ activeChat=c.id;
+ saveData();
 }
-renderAll();showPage("home");renderNotes();resetEggs();
+
+renderAll();
+showPage("home");
+renderNotes();
+resetEggs();
 </script>
 </body>
 </html>
-
- 
