@@ -1,254 +1,222 @@
-
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
 
 const app = express();
 
+app.set("trust proxy", 1);
 app.use(cors());
-app.use(express.json({ limit: "100kb" }));
-app.use(express.static(__dirname));
+app.use(express.json({ limit: "500kb" }));
 
+// Accueil TECH WATCH
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
-// ZEN V8 - INTELLIGENCE CONVERSATIONNELLE
+// Limitation des requêtes
+const requests = new Map();
 
+app.use("/api", (req, res, next) => {
+  const ip = req.ip;
+  const now = Date.now();
+  const data = requests.get(ip) || { count: 0, start: now };
+
+  if (now - data.start > 60000) {
+    data.count = 0;
+    data.start = now;
+  }
+
+  data.count++;
+  requests.set(ip, data);
+
+  if (data.count > 15) {
+    return res.status(429).json({
+      error: "Trop de demandes. Réessaie dans une minute."
+    });
+  }
+
+  next();
+});
+
+// ASSISTANT ZEN
 app.post("/api/ask", async (req, res) => {
   try {
-    const { question } = req.body;
+    const apiKey = process.env.GEMINI_API_KEY;
 
-    const history = Array.isArray(req.body.history)
-      ? req.body.history.slice(-24)
-      : [];
-
-    const memory = Array.isArray(req.body.memory)
-      ? req.body.memory.slice(-30)
-      : [];
-
-    const key = process.env.GEMINI_API_KEY;
-
-    if (!key) {
+    if (!apiKey) {
       return res.status(500).json({
-        error: "Clé Gemini manquante."
+        error: "La clé Gemini est absente."
       });
     }
 
-    if (
-      typeof question !== "string" ||
-      !question.trim() ||
-      question.length > 10000
-    ) {
+    const { message, history = [], memory = [] } = req.body;
+
+    if (!message || typeof message !== "string") {
       return res.status(400).json({
-        error: "Question invalide."
+        error: "Message invalide."
       });
     }
 
-    // CONSTRUCTION DE L'HISTORIQUE
+    const systemInstruction = `
+Tu es ZEN, l'assistant intelligent de TECH WATCH.
+Tu parles principalement français.
+Tu es sympathique, intelligent, patient et parfois humoristique.
+Tu réponds clairement et naturellement.
+Tu aides l'utilisateur dans ses projets, ses questions,
+ses apprentissages et ses idées.
+Tu ne prétends pas avoir réalisé une action que tu n'as pas faite.
+`;
 
     const contents = [];
 
-    function addToHistory(role, text) {
-      const last = contents[contents.length - 1];
-
-      if (last && last.role === role) {
-        last.parts[0].text += "\n" + text;
-      } else {
-        contents.push({
-          role,
-          parts: [{ text }]
-        });
-      }
+    if (Array.isArray(history)) {
+      history.slice(-24).forEach(item => {
+        if (
+          item &&
+          typeof item.content === "string" &&
+          ["user", "assistant"].includes(item.role)
+        ) {
+          contents.push({
+            role: item.role === "assistant" ? "model" : "user",
+            parts: [{ text: item.content.slice(0, 5000) }]
+          });
+        }
+      });
     }
 
-    for (const message of history) {
-      if (
-        message &&
-        ["user", "model"].includes(message.role) &&
-        typeof message.text === "string" &&
-        message.text.trim()
-      ) {
-        addToHistory(
-          message.role,
-          message.text.slice(0, 5000)
-        );
-      }
+    let finalMessage = message;
+
+    if (Array.isArray(memory) && memory.length > 0) {
+      finalMessage =
+        "Mémoire de ZEN : " +
+        memory.slice(-100).join("\n") +
+        "\n\nMessage actuel : " +
+        message;
     }
 
-    addToHistory("user", question.trim());
-
-    // MÉMOIRE DE ZEN
-
-    const savedMemory = memory
-      .filter(item => typeof item === "string")
-      .map(item => item.slice(0, 500))
-      .join("\n");
-
-    // PERSONNALITÉ DE ZEN
-
-    const instructions = `
-Tu es ZEN V8, l'assistant intelligent de TECH WATCH.
-
-TON IDENTITÉ :
-- Tu t'appelles ZEN.
-- Tu réponds principalement en français.
-- Tu es clair, poli, naturel et utile.
-- Tu es un assistant polyvalent.
-
-TON COMPORTEMENT :
-- Comprends réellement la question avant de répondre.
-- Donne des réponses complètes et bien organisées.
-- Ne termine pas une réponse au milieu d'une phrase.
-- Ne raccourcis pas inutilement tes explications.
-- Si une question comporte plusieurs parties, réponds à chacune.
-- Si tu ne connais pas une information, dis-le honnêtement.
-- Ne répète pas inutilement les mêmes phrases.
-- Tiens compte des messages précédents.
-- Ne prétends pas avoir effectué une action que tu n'as pas faite.
-
-MÉMOIRE :
-Voici les souvenirs enregistrés par l'utilisateur :
-${savedMemory || "Aucun souvenir enregistré."}
-
-Utilise ces souvenirs uniquement lorsqu'ils sont utiles à la conversation.
-`;
-
-    // APPEL GEMINI
+    contents.push({
+      role: "user",
+      parts: [{ text: finalMessage }]
+    });
 
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=" + key,
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
         },
         body: JSON.stringify({
           systemInstruction: {
-            parts: [{ text: instructions }]
+            parts: [{ text: systemInstruction }]
           },
           contents,
           generationConfig: {
-            maxOutputTokens: 8192
+            temperature: 0.8,
+            maxOutputTokens: 2048
           }
         })
       }
     );
 
-    const data = await response.json();
+    const result = await response.json();
 
     if (!response.ok) {
+      console.error("Erreur Gemini :", result);
       return res.status(response.status).json({
-        error:
-          data.error?.message ||
-          "Erreur lors de la communication avec Gemini."
+        error: result.error?.message || "Erreur Gemini."
       });
     }
 
-    const candidate = data.candidates?.[0];
-
-    const answer = candidate?.content?.parts
-      ?.map(part => part.text || "")
-      .join("")
-      .trim();
+    const answer =
+      result.candidates?.[0]?.content?.parts
+        ?.map(part => part.text || "")
+        .join("")
+        .trim();
 
     if (!answer) {
-      throw new Error(
-        "ZEN n'a pas reçu de réponse exploitable."
-      );
+      return res.status(500).json({
+        error: "ZEN n'a pas reçu de réponse."
+      });
     }
 
     res.json({
       answer,
-      finishReason: candidate.finishReason || null
+      finishReason: result.candidates?.[0]?.finishReason || null
     });
 
   } catch (error) {
     console.error("Erreur ZEN :", error);
-
     res.status(500).json({
-      error: error.message || "Une erreur est survenue."
+      error: "Impossible de contacter ZEN."
     });
   }
 });
 
-
-// GÉNÉRATION D'IMAGES CLOUDFLARE
-
+// GENERATION D'IMAGES
 app.post("/api/image", async (req, res) => {
   try {
-    const prompt = req.body.prompt;
-
     const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
-    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+    const token = process.env.CLOUDFLARE_API_TOKEN;
 
-    if (!accountId || !apiToken) {
-      return res.status(503).json({
-        error: "Le générateur d'images n'est pas configuré."
+    if (!accountId || !token) {
+      return res.status(500).json({
+        error: "La configuration Cloudflare est incomplète."
       });
     }
 
-    if (
-      typeof prompt !== "string" ||
-      !prompt.trim() ||
-      prompt.length > 2048
-    ) {
+    const { prompt } = req.body;
+
+    if (!prompt || typeof prompt !== "string" || prompt.length > 2048) {
       return res.status(400).json({
-        error: "Description invalide."
+        error: "Description d'image invalide."
       });
     }
 
-    const response = await fetch(
-      `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-1-schnell`,
-      {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${apiToken}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          prompt: prompt.trim(),
-          steps: 4
-        })
-      }
-    );
+    const url =
+      `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-1-schnell`;
 
-    const data = await response.json();
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prompt,
+        steps: 4
+      })
+    });
 
-    if (!response.ok || data.success === false) {
-      throw new Error(
-        data.errors?.[0]?.message ||
-        "Erreur du générateur d'images."
-      );
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Erreur Cloudflare :", errorText);
+
+      return res.status(response.status).json({
+        error: "La génération d'image a échoué."
+      });
     }
 
-    const imageData = data.result?.image || data.image;
+    const imageBuffer = Buffer.from(await response.arrayBuffer());
 
-    if (!imageData) {
-      throw new Error("Aucune image reçue.");
-    }
-
-    const image = imageData.startsWith("data:")
-      ? imageData
-      : `data:image/jpeg;base64,${imageData}`;
-
-    res.json({ image });
+    res.json({
+      image: imageBuffer.toString("base64"),
+      mimeType: response.headers.get("content-type") || "image/png"
+    });
 
   } catch (error) {
     console.error("Erreur image :", error);
 
     res.status(500).json({
-      error: error.message
+      error: "Impossible de créer l'image."
     });
   }
 });
 
-
-// DÉMARRAGE DU SERVEUR
-
+// Démarrage du serveur
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-  console.log(`TECH WATCH - ZEN V8 actif sur le port ${PORT}`);
+  console.log("TECH WATCH - ZEN V8 actif sur le port " + PORT);
 });
-
